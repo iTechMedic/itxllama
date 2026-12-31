@@ -26,6 +26,7 @@ _Last updated: 2026-12-31_. Dated list of changes: [CHANGELOG.md](CHANGELOG.md).
 | 7 | Silkscreen trimmed off pads | Outline lines crossing pads were cut back (0.1 mm margin) on J23, T1, J17, J4, J18, J14, J5 and J38. J13 lost its duplicate bottom edge; it now shares J42's line. |
 | 8 | **Mono audio bug fixed (J14)** | The plug-detect switch pins **3/4 (mic), 7/8 (line out) and 11/12 (line in)** are now unconnected (no-connect flags in the schematic, no net on the board). Each audio net now reaches only its real contact pin: LMIC→2, RMIC→5, LOUT→6, ROUT→9, LIN→10, RIN→13.<br>**Board copper:** removed the pad-to-pad links. Re-routed RMIC from pad 5 (F.Cu), ROUT from pad 9 (F.Cu) and RIN from pad 13 (B.Cu), because their traces used to leave from the switch pad. Zones refilled.<br>**Mic:** tip (pin 2) carries the signal through C73; ring (pin 5) gets bias through R64 2 kΩ (Sound Blaster/Crystal convention). Before the fix, a mono (TS) mic plug grounded the ring, and the closed switch then grounded the tip as well. See §2. |
 | 9 | **U6 PCIe bridge: PI7C9X118SL → PI7C9X113SLFDE** | Pin-for-pin replacement for the obsolete part. Value, symbol name, datasheet link and a Digi-Key note changed. Footprint, copper and netlist are unchanged. See §3. |
+| 10 | **Inner copper 0.5 oz → 1 oz** | Extra margin for the main 5 V trace. In1 and In2 set to 1 oz in the board stackup, with the core reduced so the total stays 1.6 mm. No traces moved. **It must also be selected in the JLC order,** see §4. |
 
 ### Project library (`llama_shared.kicad_sym` / `llama_shared.pretty`)
 
@@ -84,13 +85,15 @@ Source: datasheet DS213PP4.
   - CS4237B: discontinued; only surplus and broker stock remains.
   - SOM: single source (DMP).
   - ATtiny84: a DIP part that has to be hand-programmed.
-- **Stackup:** 4-layer JLC 1.6 mm. Outer layers are 1 oz (35 µm); inner layers are 0.5 oz (15.2 µm).
+- **Stackup:** 4-layer JLC 1.6 mm. Outer layers are 1 oz (35 µm). Inner layers were 0.5 oz (15.2 µm) up to Rev F and are **1 oz (30.4 µm nominal) in Rev G**.
   - In1 is solid GND.
   - In2 is mostly a GND pour but also carries the main +3.3 V, 5 V (VCC) and +12 V distribution traces.
   - All 425 parts are on the top side.
   - Regulators are linear only, with no switching supplies.
 
 ### Power rail capacity (checked 2026-12-16)
+
+**Decided 2026-12-31: Rev G uses 1 oz inner copper.** The figures below are for the old 0.5 oz inner layers (Rev F). With 1 oz, the inner traces have about half the resistance, so their voltage drop is about half and their heating roughly a third to a half. These are estimates, not measurements. Vias and outer traces are unchanged.
 
 **Method:** a DC current-flow solve over the actual copper (tracks and vias) from the ATX connector J1 to each load. Heating uses IPC-2221/2152-style estimates; voltage drop is copper resistance. These are estimates, not measurements.
 
@@ -137,12 +140,13 @@ Source: datasheet DS213PP4.
 
 The heating estimates disagree widely (IPC-2221 inner-layer rules give about +33 °C at 2 A; methods that account for the GND planes spreading heat give much less), so measurement is the deciding test.
 
-**Fix options (not implemented):**
+**Fix options:**
 
-1. **Order the PCB with 1 oz inner copper** (a JLC option). This doubles the inner-trace capacity with no layout change.
+1. **Chosen for Rev G: order the PCB with 1 oz inner copper** (a JLC option). This doubles the inner-trace capacity with no layout change.
    - JLC online quote, 2026-12-16: 4 layers, 188.1 × 188.1 mm (board plus breakaway frame), 1.6 mm, HASL, other settings at defaults.
    - **Added cost:** +$18 on a 5-board order, and about $0.35 per board at volume.
    - Bare PCB only, excluding shipping and assembly.
+   - JLC's limit is 0.09 mm trace and gap for 1 oz on 4 layers ([copper weight guide](https://jlcpcb.com/help/article/jlcpcb-copper-weight)). Our smallest inner trace and clearance are 0.127 mm.
 2. **Widen the In2 5 V trunk** to about 5 mm, and/or add a parallel 5 V trace or pour on the bottom layer (B.Cu, 1 oz). Add more vias (3–6) where the rails change layers.
 3. **A 6-layer board with real power planes** would remove the problem completely, but it costs more per board and needs a full re-route.
 4. **Confirm on a Rev F board first:** run a heavy load (Pi 4, an AGP card, USB devices) and check the board surface over the trunk and around J1 with an IR thermometer. Also measure 5 V at the SOM and the USB ports.
@@ -277,6 +281,7 @@ Checked 2026-12-14.
 
 ### Required before ordering Rev G
 
+- [ ] **Select 1 oz inner copper in the JLC order.** The default is 0.5 oz, and the Gerber files don't set it. Order settings: 4 layers, 1.6 mm, outer copper 1 oz, **inner copper 1 oz**. Check it on the quote before paying.
 - [x] **Fix the mono audio bug:** done in Rev G (§1 change 8). Still worth running the continuity test on a Rev F board to confirm the diagnosis, and checking stereo on the Rev G prototype.
 - [x] **Change U6 to PI7C9X113SLFDE:** done 2026-12-31 (§1 change 9). Order as PI7C9X113SLFDEX (reel) from Digi-Key.
 - [ ] **Open and save the schematic in KiCad 10** to finish the format upgrade.
@@ -290,7 +295,7 @@ Checked 2026-12-14.
 ### Hardware improvements (optional)
 
 - [ ] **PCIe impedance and length re-route:** target 100 Ω differential and match each pair within about 0.13 mm. Optionally fix the REFCLK polarity at the same time. This is the biggest job; it improves margin rather than fixing a fault.
-- [ ] **Strengthen the 5 V distribution** (and optionally 3.3 V to the AGP slot): order 1 oz inner copper, and/or widen the In2 trunk or add an outer-layer parallel path and more vias. Thermal-test a Rev F board under heavy load first. See §2 "Power rail capacity".
+- [x] **Strengthen the 5 V distribution:** 1 oz inner copper chosen for Rev G (§1 change 10). Widening the In2 trunk is optional extra margin. Check the trunk temperature on the Rev G prototype under heavy load. See §2 "Power rail capacity".
 - [ ] **On-board −12 V generation,** so the board works with supplies that lack −12 V. Otherwise leave it as is.
 
 ### Housekeeping
