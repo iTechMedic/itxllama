@@ -83,9 +83,11 @@ Source: datasheet DS213PP4.
 - **S/PDIF enable:** set by CSPE (C4) plus SPE (I16). Output is on SDOUT, pin 67.
 - **Joystick-B button pins:** with SPE=1, FSYNC (69) and SCLK (62) are always outputs. A joystick-B button press would then short a driven pin.
 - **SDIN (64):** mixed into the DACs.
-- **SPS bit:** would move the serial port to XD4–XD1, but those pins are the OPL3 module's data bus (J41). Not usable.
+- **SPS bit:** moves the serial port (optical) from the joystick-B pins to XD4–XD1, so optical and joystick B can work together. Those pins are the OPL3 module's data bus (J41) on Rev F, so it needs a buffer chip.
 - **Win98 driver:** `CWDAUDIO.INF` `EnableDSPSerialPort=4` turns optical out on; `0` turns it off.
-- **Proposed fix (not done):** a 4-way jumper between U3 pins 62/64/67/69 and the joystick-B RC networks. See §5.
+- **Proposed fix (not drawn yet):** turn SPS on, disconnect XD0–XD7 from J41, and connect the OPL3 data bus to the ISA data bus through a buffer (§3). Buffer: A side = D0–D7, B side = J41 FM_D0–7, OE = `/~{FM_CS}`, DIR = `/~{FM_RD}`, 3.3 V supply with 0.1 µF. Feed the optical buffer U16 pin 2 from U3 pin 5 instead of 67, and wire joystick B to J22 pins 10/11/13/14.
+- **Fallback:** one 3-pin jumper on pin 67 choosing joystick B or optical, with series resistors on the button lines.
+- **BIOS:** SPS is bit 0x04 of the fourth hardware config byte that the BIOS loads into the CS4237B at every boot. No EEPROM or separate app is needed. Rev F and Rev G would need different BIOS files: with SPS on, Rev F loses optical and the OPL3 module.
 
 ### Other review findings
 
@@ -281,6 +283,16 @@ Checked 2026-12-14.
 | C193 | 10 µF 0603 X5R 25 V | C344022 |
 | OPL3 U3/6/9/12/15/18 | MCP6024 (replaces TL074) | — |
 
+### Buffer for the OPL3 data bus (proposed, not in the design yet)
+
+Lets the OPL3 module, both joysticks and optical audio work at the same time. See §2, "CS4237B sound chip".
+
+- **Part:** TI **SN74LVC245APWT**, TSSOP-20, 0.65 mm pitch. [Digi-Key](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC245APWT/1592206).
+- **Stock and price (seen 2026-12-31):** 3,492 in stock. $1.50 for 1, $1.09 each at 10, about $0.83 each at 250.
+- **Same chip, other packaging:** SN74LVC245APWR (large reel). Out of stock at Digi-Key on 2026-12-31.
+- **Avoid:** SN74LVCH245A (the "H" version has bus-hold; acceptable for a prototype only), the DGVR package (0.4 mm pitch), and 74HC245/74HCT245.
+- **Still to check:** the YMF262 input levels against the buffer's 3.3 V outputs.
+
 ### ESD part researched (not used, see §5)
 
 - **USBLC6-2SC6:** JLC C7519, Extended part, about $0.16, about 5.9k in stock.
@@ -304,6 +316,7 @@ Checked 2026-12-14.
 
 ### Hardware improvements (optional)
 
+- [ ] **Joystick B + OPL3 + optical:** confirm SPS with a test BIOS on Rev F, then draw the buffer and joystick B parts. See §2 and §3.
 - [ ] **PCIe impedance and length re-route:** target 100 Ω differential and match each pair within about 0.13 mm. Optionally fix the REFCLK polarity at the same time. This is the biggest job; it improves margin rather than fixing a fault.
 - [x] **Strengthen the 5 V distribution:** 1 oz inner copper chosen for Rev G (§1 change 10). Widening the In2 trunk is optional extra margin. Check the trunk temperature on the Rev G prototype under heavy load. See §2 "Power rail capacity".
 - [ ] **On-board −12 V generation,** so the board works with supplies that lack −12 V. Otherwise leave it as is.
@@ -324,7 +337,7 @@ Checked 2026-12-14.
 
 These are not planned for now.
 
-- **Full joystick B support.** The simple plan was to wire CS4237B pins 69/62/64 to DA15 pins 10/14/13 and add a jumper choosing between optical and joystick B. Shelved 2026-12-13.
+- **Full joystick B support.** The simple plan was to wire CS4237B pins 69/62/64 to DA15 pins 10/14/13 and add a jumper choosing between optical and joystick B. Shelved 2026-12-13. Wanted again as of 2026-12-31; the new plan is in §2.
 - **CS4237B S/PDIF / joystick 4-way jumper** (see §2). Shelved 2026-12-13.
 - **ESD protection** on USB, PS/2, serial, game port and audio. Shelved 2026-12-13. The research is kept in §3. The GD75232 serial chip is the weakest point (1.5 kV HBM).
 

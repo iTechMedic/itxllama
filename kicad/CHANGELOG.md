@@ -6,6 +6,8 @@ Newest first. All changes are relative to Rev F.
 
 ## 2026-12-31 — Move to GitHub
 
+- **Sourcing:** recorded the proposed OPL3 data-bus buffer, TI [SN74LVC245APWT](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC245APWT/1592206), in stock at Digi-Key. Notes only; not in the design yet.
+- **Research:** plan for running both joysticks, the OPL3 module and optical audio together (notes §2).
 - **Changed (main board):** U6 PCIe bridge from the obsolete PI7C9X118SL to **PI7C9X113SLFDE**. Pin-for-pin compatible; no copper or wiring changes. ERC, DRC and parity results are the same as before, and the netlist is identical.
 - **Changed (library):** symbol `U_PI7C9X118SL` renamed to `U_PI7C9X113SL`, and its wrong default footprint (a 100-pin TQFP) corrected.
 - **Sourcing:** Digi-Key carries U6 on tape and reel as [PI7C9X113SLFDEX](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDEX/7353540). Also noted on the part in KiCad.
