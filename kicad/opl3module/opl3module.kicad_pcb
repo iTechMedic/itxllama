@@ -10424,7 +10424,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11321,7 +11321,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13366,7 +13366,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13990,7 +13990,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14395,7 +14395,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16393,7 +16393,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 0 5.5 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17148,7 +17148,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18246,7 +18246,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 0 5.5 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18799,7 +18799,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19204,7 +19204,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21964,7 +21964,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 0 5.5 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22313,7 +22313,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 0 5.5 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22865,7 +22865,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 0 5.5 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23793,7 +23793,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25552,7 +25552,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31035,7 +31035,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31971,7 +31971,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 0 1.17 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32578,7 +32578,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 0 5.5 90)
 			(layer "F.SilkS")
 			(hide yes)

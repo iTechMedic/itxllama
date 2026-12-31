@@ -18328,7 +18328,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 158.75 124.46 0)
 			(effects
 				(font
@@ -19299,7 +19299,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 153.67 172.72 0)
 			(effects
 				(font
@@ -19712,7 +19712,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 95.25 359.0266 90)
 			(effects
 				(font
@@ -19916,7 +19916,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 529.59 321.31 0)
 			(effects
 				(font
@@ -20292,7 +20292,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 78.74 172.72 0)
 			(effects
 				(font
@@ -21063,7 +21063,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 525.78 181.2266 90)
 			(effects
 				(font
@@ -22539,7 +22539,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 450.85 181.2266 90)
 			(effects
 				(font
@@ -22813,7 +22813,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 331.47 350.52 0)
 			(effects
 				(font
@@ -22917,7 +22917,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 434.34 172.72 0)
 			(effects
 				(font
@@ -23850,7 +23850,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 347.98 181.2266 90)
 			(effects
 				(font
@@ -24591,7 +24591,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 509.27 350.52 0)
 			(effects
 				(font
@@ -25133,7 +25133,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 95.25 181.2266 90)
 			(effects
 				(font
@@ -25337,7 +25337,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 529.59 143.51 0)
 			(effects
 				(font
@@ -25801,7 +25801,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 78.74 350.52 0)
 			(effects
 				(font
@@ -27274,7 +27274,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 256.54 172.72 0)
 			(effects
 				(font
@@ -28293,7 +28293,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 170.18 181.2266 90)
 			(effects
 				(font
@@ -28498,7 +28498,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 336.55 302.26 0)
 			(effects
 				(font
@@ -28797,7 +28797,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 351.79 321.31 0)
 			(effects
 				(font
@@ -29753,7 +29753,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 450.85 359.0266 90)
 			(effects
 				(font
@@ -31338,7 +31338,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 351.79 143.51 0)
 			(effects
 				(font
@@ -31887,7 +31887,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 173.99 321.31 0)
 			(effects
 				(font
@@ -32587,7 +32587,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 173.99 143.51 0)
 			(effects
 				(font
@@ -32959,7 +32959,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 158.75 302.26 0)
 			(effects
 				(font
@@ -33531,7 +33531,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 514.35 124.46 0)
 			(effects
 				(font
@@ -33636,7 +33636,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 514.35 302.26 0)
 			(effects
 				(font
@@ -33936,7 +33936,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 331.47 172.72 0)
 			(effects
 				(font
@@ -34500,7 +34500,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 336.55 124.46 0)
 			(effects
 				(font
@@ -35003,7 +35003,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 256.54 350.52 0)
 			(effects
 				(font
@@ -36027,7 +36027,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 434.34 350.52 0)
 			(effects
 				(font
@@ -36197,7 +36197,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 273.05 359.0266 90)
 			(effects
 				(font
@@ -36657,7 +36657,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 509.27 172.72 0)
 			(effects
 				(font
@@ -36825,7 +36825,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 170.18 359.0266 90)
 			(effects
 				(font
@@ -37555,7 +37555,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 347.98 359.0266 90)
 			(effects
 				(font
@@ -37629,7 +37629,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 525.78 359.0266 90)
 			(effects
 				(font
@@ -37956,7 +37956,7 @@
 				)
 			)
 		)
-		(property "Value" "TL074"
+		(property "Value" "MCP6024"
 			(at 153.67 350.52 0)
 			(effects
 				(font
@@ -38258,7 +38258,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8k"
+		(property "Value" "100"
 			(at 273.05 181.2266 90)
 			(effects
 				(font
