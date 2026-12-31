@@ -11,6 +11,8 @@ Newest first. All changes are relative to Rev F.
 - **Sourcing:** Digi-Key carries U6 on tape and reel as [PI7C9X113SLFDEX](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDEX/7353540). Also noted on the part in KiCad.
 - **Sourcing:** the CPU module (P1) is now the ICOP **VEX-SOM**. Same 128-pin pinout, so no board change. Notes only.
 - **Changed (main board):** inner copper from 0.5 oz to **1 oz** in the board stackup, as extra margin for the 5 V trace. No layout change; DRC results are the same. **1 oz inner copper must also be selected when ordering.** Adds $18 on a 5-board order, about $0.35 per board at volume.
+- **Fixed (OPL3 module):** library links. Added library tables and the missing symbols and footprints, and named the 29 unnamed panel pieces. ERC warnings 444 → 0, DRC warnings 151 → 8, parity warnings 57 → 0. No wiring, copper or drill changes.
+- **Fixed (main board):** PCIe net names `/PE0_CLK±`, `/PE0_CLK±_` and `/PE0_TX±` had + and − swapped. Names only; same connections and copper.
 - Rev G changes applied to `kicad/`, on top of Rev F.
 - Started this changelog.
 - **Added (docs):** [REV-G-NOTES.md](REV-G-NOTES.md), with the findings, replacement parts and open items.

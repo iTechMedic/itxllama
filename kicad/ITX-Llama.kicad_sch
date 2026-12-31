@@ -59505,7 +59505,7 @@
 		)
 		(uuid "080c575d-5549-4218-97ec-a61709ad94fc")
 	)
-	(label "PE0_CLK-_"
+	(label "PE0_CLK+_"
 		(at 461.01 172.72 180)
 		(fields_autoplaced yes)
 		(effects
@@ -59692,7 +59692,7 @@
 		)
 		(uuid "132983a9-4676-4839-a343-9c9e3bade82a")
 	)
-	(label "PE0_CLK+_"
+	(label "PE0_CLK-_"
 		(at 461.01 170.18 180)
 		(fields_autoplaced yes)
 		(effects
@@ -59747,7 +59747,7 @@
 		)
 		(uuid "14f68289-a45c-428a-b245-e46c25182124")
 	)
-	(label "PE0_TX-"
+	(label "PE0_TX+"
 		(at 461.01 165.1 180)
 		(fields_autoplaced yes)
 		(effects
@@ -60770,7 +60770,7 @@
 		)
 		(uuid "45466085-863a-4c67-a669-1b1f6b953ff7")
 	)
-	(label "PE0_TX+"
+	(label "PE0_TX-"
 		(at 461.01 162.56 180)
 		(fields_autoplaced yes)
 		(effects
@@ -61001,7 +61001,7 @@
 		)
 		(uuid "4cf87d20-1974-4d6f-be71-3d026acff74e")
 	)
-	(label "PE0_TX-"
+	(label "PE0_TX+"
 		(at 209.55 119.38 0)
 		(fields_autoplaced yes)
 		(effects
@@ -61639,7 +61639,7 @@
 		)
 		(uuid "64f9daf7-89a5-4747-8a1f-6038bcd0ad06")
 	)
-	(label "PE0_CLK-"
+	(label "PE0_CLK+"
 		(at 209.55 124.46 0)
 		(fields_autoplaced yes)
 		(effects
@@ -62255,7 +62255,7 @@
 		)
 		(uuid "80dc6a27-8859-4884-a77a-0c5c64d2cc07")
 	)
-	(label "PE0_TX+"
+	(label "PE0_TX-"
 		(at 209.55 116.84 0)
 		(fields_autoplaced yes)
 		(effects
@@ -62618,7 +62618,7 @@
 		)
 		(uuid "93a6ecff-a8fc-49da-ab74-8ecfd5056af5")
 	)
-	(label "PE0_CLK-"
+	(label "PE0_CLK+"
 		(at 488.95 185.42 180)
 		(fields_autoplaced yes)
 		(effects
@@ -63850,7 +63850,7 @@
 		)
 		(uuid "cd48679c-8dd7-4a83-8e09-d6d80650223c")
 	)
-	(label "PE0_CLK+"
+	(label "PE0_CLK-"
 		(at 488.95 182.88 180)
 		(fields_autoplaced yes)
 		(effects
@@ -64455,7 +64455,7 @@
 		)
 		(uuid "e44f338b-a6cc-492c-9d15-ce8d9b91671f")
 	)
-	(label "PE0_CLK+"
+	(label "PE0_CLK-"
 		(at 209.55 121.92 0)
 		(fields_autoplaced yes)
 		(effects

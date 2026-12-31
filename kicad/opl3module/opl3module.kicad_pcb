@@ -384,11 +384,11 @@
 	(net 232 "/YFM3_CLK")
 	(net 233 "/YAC4_CLK")
 	(net 234 "/YFM4_CLK")
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE"
 		(layer "F.Cu")
 		(uuid "0144aac8-49b2-4b20-bccd-a323b935df48")
 		(at 65 30 180)
-		(property "Reference" ""
+		(property "Reference" "TAB1"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -400,7 +400,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -448,6 +448,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -945,13 +946,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:2e2dceb0-db36-42e2-92e8-fd2a9aea1609"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_A"
 		(layer "F.Cu")
 		(uuid "0331b7ae-d533-43d5-88fe-c138f8ebb09a")
 		(at 53.5 83 180)
-		(property "Reference" ""
+		(property "Reference" "TAB2"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "16272731-41fa-4e14-9750-9dba97e0e299")
 			(effects
 				(font
@@ -960,9 +962,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_A"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d6c2d6d9-4240-4c6b-a200-1c25858d04e2")
 			(effects
 				(font
@@ -1007,6 +1010,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 7 2)
 			(mid 6 1)
@@ -1282,13 +1286,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:6edfe34b-1437-4917-b172-196aedd11b68"
+	(footprint "llama_shared:PANEL_TAB_9HOLE"
 		(layer "F.Cu")
 		(uuid "049823a0-589c-41e1-8681-d43f938715fe")
 		(at 0.3 9)
-		(property "Reference" ""
+		(property "Reference" "TAB3"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "317c87d8-fa5a-4a00-b0dd-ddc5d898c132")
 			(effects
 				(font
@@ -1297,9 +1302,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_9HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "3684412f-f85c-4900-8e2e-375d9a8f9e33")
 			(effects
 				(font
@@ -1344,6 +1350,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 0.5 0.5)
@@ -3405,13 +3412,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:2e2dceb0-db36-42e2-92e8-fd2a9aea1609"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_A"
 		(layer "F.Cu")
 		(uuid "1a6e45e1-b74a-4d00-85bc-e19e589d6afd")
 		(at 25.5 83 180)
-		(property "Reference" ""
+		(property "Reference" "TAB4"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c2e9b6d2-b4f0-4bf3-bd33-69312b404e7a")
 			(effects
 				(font
@@ -3420,9 +3428,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_A"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e17966fd-f375-4e09-b00e-1024dd3c5073")
 			(effects
 				(font
@@ -3467,6 +3476,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 7 2)
 			(mid 6 1)
@@ -3882,13 +3892,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:2e2dceb0-db36-42e2-92e8-fd2a9aea1609"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_C"
 		(layer "F.Cu")
 		(uuid "1d1f7de6-4f62-4727-9802-a3dd38adde8b")
 		(at 18.5 7)
-		(property "Reference" ""
+		(property "Reference" "TAB5"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "edf34489-8e0e-4ffd-babf-f93681694e15")
 			(effects
 				(font
@@ -3897,9 +3908,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_C"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "563e9789-d183-4d4d-b8e1-5bd8a229b8bf")
 			(effects
 				(font
@@ -3944,6 +3956,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 1 1)
@@ -4016,13 +4029,14 @@
 			(uuid "e55111e0-27a0-44c7-86ca-03e077bf8a58")
 		)
 	)
-	(footprint "clipboard:2e2dceb0-db36-42e2-92e8-fd2a9aea1609"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_C"
 		(layer "F.Cu")
 		(uuid "1e8ae44b-4795-4d5a-be54-1c78f66facd0")
 		(at 46.5 7)
-		(property "Reference" ""
+		(property "Reference" "TAB6"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e634ff95-4c26-496f-bf6a-45ef71ef1f98")
 			(effects
 				(font
@@ -4031,9 +4045,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_C"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5c29db51-e356-4f96-a161-b0ee08456da3")
 			(effects
 				(font
@@ -4078,6 +4093,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 1 1)
@@ -5048,11 +5064,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE"
 		(layer "F.Cu")
 		(uuid "22a45fcb-63dc-4788-a385-85869f637613")
 		(at 37 67 180)
-		(property "Reference" ""
+		(property "Reference" "TAB7"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5064,7 +5080,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5112,6 +5128,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -5609,13 +5626,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:e6be8a8c-9b60-4406-9cff-a0e8aa9a95d1"
+	(footprint "llama_shared:PANEL_CORNER"
 		(layer "F.Cu")
 		(uuid "24e5e2e4-34b5-4fd6-a4d4-01c4fcf66899")
 		(at 7 8)
-		(property "Reference" ""
+		(property "Reference" "CORNER1"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0b602693-0e91-48bb-abea-9cb698d46e00")
 			(effects
 				(font
@@ -5624,9 +5642,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_CORNER"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7351a727-2faf-4f8e-9e37-6c4fe01067cc")
 			(effects
 				(font
@@ -5671,6 +5690,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 0.292893 -0.707107)
@@ -5683,13 +5703,14 @@
 			(uuid "7f6e0a7c-7d76-4a48-90f2-c33f5aa164b1")
 		)
 	)
-	(footprint "clipboard:6edfe34b-1437-4917-b172-196aedd11b68"
+	(footprint "llama_shared:PANEL_TAB_9HOLE"
 		(layer "F.Cu")
 		(uuid "26193530-5960-451b-954d-99537be2f015")
 		(at 0.3 81.2)
-		(property "Reference" ""
+		(property "Reference" "TAB8"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "eacf3745-25e5-413a-9da1-f2fdc7fee1a8")
 			(effects
 				(font
@@ -5698,9 +5719,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_9HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "fb5f2fa2-410e-4809-b808-c359f3e09d98")
 			(effects
 				(font
@@ -5745,6 +5767,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 0.5 0.5)
@@ -6590,11 +6613,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:72557e58-e2e9-44ef-b15c-a54b2305b7c1"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_B"
 		(layer "F.Cu")
 		(uuid "2cdee6ce-e5ad-47aa-a4a5-6b6b94f99609")
 		(at 91 60)
-		(property "Reference" ""
+		(property "Reference" "TAB9"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6606,7 +6629,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_B"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6654,6 +6677,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 7)
 			(mid 1 6)
@@ -7333,13 +7357,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:6edfe34b-1437-4917-b172-196aedd11b68"
+	(footprint "llama_shared:PANEL_TAB_9HOLE"
 		(layer "F.Cu")
 		(uuid "395bb5cf-5cf1-44a9-b0b1-6258f6fa7e7a")
 		(at 93.3 81.2)
-		(property "Reference" ""
+		(property "Reference" "TAB10"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5a29c1da-f819-42b7-8bd9-8dc4b28a9884")
 			(effects
 				(font
@@ -7348,9 +7373,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_9HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "842104fc-aabf-4d06-ad4d-b1502399bcc0")
 			(effects
 				(font
@@ -7395,6 +7421,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 0.5 0.5)
@@ -8700,13 +8727,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:438a7aaa-3c14-4320-8798-4d2be48215f5"
+	(footprint "llama_shared:PANEL_FIDUCIAL"
 		(layer "F.Cu")
 		(uuid "43bbef08-d970-4e60-9576-37c009508705")
 		(at 96.15 3.85)
-		(property "Reference" ""
+		(property "Reference" "FID1"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "26bf8ffa-d7b6-4a39-9d73-8da60c3f5cdf")
 			(effects
 				(font
@@ -8715,9 +8743,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_FIDUCIAL"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7b00d301-9499-4191-bec1-7dda0bdec8ef")
 			(effects
 				(font
@@ -8762,6 +8791,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" smd circle
 			(at 0 0)
 			(size 1 1)
@@ -9176,11 +9206,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE_B"
 		(layer "F.Cu")
 		(uuid "472e18d4-a60e-4bdf-81d6-bac8340d7a40")
 		(at 74.5 46 90)
-		(property "Reference" ""
+		(property "Reference" "TAB11"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9192,7 +9222,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE_B"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9240,6 +9270,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -13214,13 +13245,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:72557e58-e2e9-44ef-b15c-a54b2305b7c1"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_B"
 		(layer "F.Cu")
 		(uuid "5c089e23-04f2-4d14-b3cf-19b461da6ead")
 		(at 9 30 180)
-		(property "Reference" ""
+		(property "Reference" "TAB12"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7ea552ba-6e21-4413-a250-89946bc2d744")
 			(effects
 				(font
@@ -13229,9 +13261,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_B"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "8c0ae490-a4a1-441c-8bb2-4ee66f9ad3f2")
 			(effects
 				(font
@@ -13276,6 +13309,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -14579,13 +14613,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:438a7aaa-3c14-4320-8798-4d2be48215f5"
+	(footprint "llama_shared:PANEL_FIDUCIAL"
 		(layer "F.Cu")
 		(uuid "69d35aab-8b20-48eb-b253-25106fbc2756")
 		(at 3.85 86.15)
-		(property "Reference" ""
+		(property "Reference" "FID2"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "526f5b43-871a-47ce-9f02-7ddcb987d8c2")
 			(effects
 				(font
@@ -14594,9 +14629,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_FIDUCIAL"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ab22bc3b-c9bb-46ed-87fb-d555c2ca9a74")
 			(effects
 				(font
@@ -14641,6 +14677,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" smd circle
 			(at 0 0)
 			(size 1 1)
@@ -15896,13 +15933,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:e6be8a8c-9b60-4406-9cff-a0e8aa9a95d1"
+	(footprint "llama_shared:PANEL_CORNER"
 		(layer "F.Cu")
 		(uuid "788ae98d-fc39-4fe9-a3c3-4426d1f484ee")
 		(at 92 7 -90)
-		(property "Reference" ""
+		(property "Reference" "CORNER2"
 			(at 0 0 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "282df2e8-4d49-42c3-927a-ea09b3c1c12f")
 			(effects
 				(font
@@ -15911,9 +15949,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_CORNER"
 			(at 0 0 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "40116aa6-949a-42d0-be14-cd729dac28fe")
 			(effects
 				(font
@@ -15958,6 +15997,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 0.292893 -0.707107)
@@ -19388,11 +19428,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE_B"
 		(layer "F.Cu")
 		(uuid "964c75fc-8b98-4d43-852f-f2c50a91c5ef")
 		(at 46.5 46 90)
-		(property "Reference" ""
+		(property "Reference" "TAB13"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19404,7 +19444,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE_B"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19452,6 +19492,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -19573,11 +19614,11 @@
 			(uuid "b4bfead3-7747-4464-804b-73ab0840741b")
 		)
 	)
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE"
 		(layer "F.Cu")
 		(uuid "98ae2a96-af36-4f2f-8f82-be73274da6f1")
 		(at 37 30 180)
-		(property "Reference" ""
+		(property "Reference" "TAB14"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19589,7 +19630,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19637,6 +19678,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -20507,11 +20549,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE_B"
 		(layer "F.Cu")
 		(uuid "9db69987-3385-48f0-86ca-bb3262dad92d")
 		(at 18.5 46 90)
-		(property "Reference" ""
+		(property "Reference" "TAB15"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20523,7 +20565,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE_B"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20571,6 +20613,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -20909,13 +20952,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:438a7aaa-3c14-4320-8798-4d2be48215f5"
+	(footprint "llama_shared:PANEL_FIDUCIAL"
 		(layer "F.Cu")
 		(uuid "a0fadb9c-11cf-433d-9c7e-1a2119f9398f")
 		(at 3.85 3.85)
-		(property "Reference" ""
+		(property "Reference" "FID3"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "f031b2a0-cc04-4059-889d-b33516d3d8fc")
 			(effects
 				(font
@@ -20924,9 +20968,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_FIDUCIAL"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "384ea04e-6774-4f8a-8ded-ae5519d8b572")
 			(effects
 				(font
@@ -20971,6 +21016,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" smd circle
 			(at 0 0)
 			(size 1 1)
@@ -21183,13 +21229,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:e6be8a8c-9b60-4406-9cff-a0e8aa9a95d1"
+	(footprint "llama_shared:PANEL_CORNER"
 		(layer "F.Cu")
 		(uuid "a1f71c17-479a-4f3a-84f0-291f89c7287b")
 		(at 8 83 90)
-		(property "Reference" ""
+		(property "Reference" "CORNER3"
 			(at 0 0 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "cb2e974f-6bf2-46b3-80cc-b84b08b6d862")
 			(effects
 				(font
@@ -21198,9 +21245,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_CORNER"
 			(at 0 0 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "9cc1563c-3117-4322-b692-c3cee2f5274f")
 			(effects
 				(font
@@ -21245,6 +21293,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 0.292893 -0.707107)
@@ -21474,11 +21523,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:72557e58-e2e9-44ef-b15c-a54b2305b7c1"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_B"
 		(layer "F.Cu")
 		(uuid "a37ff408-f8be-4732-a9b3-6a55f7c9e35f")
 		(at 9 67 180)
-		(property "Reference" ""
+		(property "Reference" "TAB16"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21490,7 +21539,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_B"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21538,6 +21587,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -21610,13 +21660,14 @@
 			(uuid "0fdbd7f6-3c17-4991-8d69-6b233185e69e")
 		)
 	)
-	(footprint "clipboard:2e2dceb0-db36-42e2-92e8-fd2a9aea1609"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_C"
 		(layer "F.Cu")
 		(uuid "a60b0f9c-8d9a-4a4f-a3d2-c8c352145801")
 		(at 74.5 7)
-		(property "Reference" ""
+		(property "Reference" "TAB17"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4b635960-1632-4723-9839-a6b0d85ea093")
 			(effects
 				(font
@@ -21625,9 +21676,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_C"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "faf8f4ae-2aff-4efa-a560-45374894bd83")
 			(effects
 				(font
@@ -21672,6 +21724,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 1 1)
@@ -25006,11 +25059,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:e660483f-110c-4551-8ac1-c288611a6c17"
+	(footprint "llama_shared:PANEL_TAB_14HOLE"
 		(layer "F.Cu")
 		(uuid "c3568d1a-4d4f-48bf-bfe9-010f4ab86fda")
 		(at 65 67 180)
-		(property "Reference" ""
+		(property "Reference" "TAB18"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25022,7 +25075,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_14HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25070,6 +25123,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 2 0)
 			(mid 1 1)
@@ -25736,13 +25790,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:2e2dceb0-db36-42e2-92e8-fd2a9aea1609"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_A"
 		(layer "F.Cu")
 		(uuid "c70500e3-79b7-4b62-8682-4419a4f020cb")
 		(at 81.5 83 180)
-		(property "Reference" ""
+		(property "Reference" "TAB19"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0aca3d7b-1735-4d67-b0ff-225e4f889bca")
 			(effects
 				(font
@@ -25751,9 +25806,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_A"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4e94ede8-b3d7-4916-bff7-095ae56fcdf1")
 			(effects
 				(font
@@ -25798,6 +25854,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 7 2)
 			(mid 6 1)
@@ -28298,11 +28355,11 @@
 			)
 		)
 	)
-	(footprint "clipboard:72557e58-e2e9-44ef-b15c-a54b2305b7c1"
+	(footprint "llama_shared:PANEL_TAB_7HOLE_B"
 		(layer "F.Cu")
 		(uuid "d0b3f910-0dfc-4d14-a357-6f5371a79682")
 		(at 91 23)
-		(property "Reference" ""
+		(property "Reference" "TAB20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28314,7 +28371,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_7HOLE_B"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28362,6 +28419,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 7)
 			(mid 1 6)
@@ -28840,13 +28898,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:e6be8a8c-9b60-4406-9cff-a0e8aa9a95d1"
+	(footprint "llama_shared:PANEL_CORNER"
 		(layer "F.Cu")
 		(uuid "df4ca39f-1313-4606-9728-148edd2ff232")
 		(at 93 82 180)
-		(property "Reference" ""
+		(property "Reference" "CORNER4"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7c3b8087-226f-4c1d-ae2a-e8bbde5fa804")
 			(effects
 				(font
@@ -28855,9 +28914,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_CORNER"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "1c2f594d-c1ab-42f3-b3c1-8e31a5b201ed")
 			(effects
 				(font
@@ -28902,6 +28962,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_arc
 			(start 0 0)
 			(mid 0.292893 -0.707107)
@@ -29539,13 +29600,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:438a7aaa-3c14-4320-8798-4d2be48215f5"
+	(footprint "llama_shared:PANEL_FIDUCIAL"
 		(layer "F.Cu")
 		(uuid "e50d9ea4-f477-44bd-b824-add61de1f0b7")
 		(at 96.15 86.15)
-		(property "Reference" ""
+		(property "Reference" "FID4"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e3deaa3e-c6c1-490a-b41a-743347ed42c2")
 			(effects
 				(font
@@ -29554,9 +29616,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_FIDUCIAL"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "cf313088-82da-4275-9bca-4cf584404426")
 			(effects
 				(font
@@ -29601,6 +29664,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" smd circle
 			(at 0 0)
 			(size 1 1)
@@ -31421,13 +31485,14 @@
 			)
 		)
 	)
-	(footprint "clipboard:6edfe34b-1437-4917-b172-196aedd11b68"
+	(footprint "llama_shared:PANEL_TAB_9HOLE"
 		(layer "F.Cu")
 		(uuid "f47856dc-13a8-4bbe-8d9b-7518f9b03a6e")
 		(at 93.3 9)
-		(property "Reference" ""
+		(property "Reference" "TAB21"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "046bbae6-7ae9-4f0c-a22d-f78755240721")
 			(effects
 				(font
@@ -31436,9 +31501,10 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "PANEL_TAB_9HOLE"
 			(at 0 0 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "4c573aae-62d8-4a23-91c2-909a4c9faadc")
 			(effects
 				(font
@@ -31483,6 +31549,7 @@
 				)
 			)
 		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 0.5 0.5)

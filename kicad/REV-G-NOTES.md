@@ -27,12 +27,14 @@ _Last updated: 2026-12-31_. Dated list of changes: [CHANGELOG.md](CHANGELOG.md).
 | 8 | **Mono audio bug fixed (J14)** | The plug-detect switch pins **3/4 (mic), 7/8 (line out) and 11/12 (line in)** are now unconnected (no-connect flags in the schematic, no net on the board). Each audio net now reaches only its real contact pin: LMIC→2, RMIC→5, LOUT→6, ROUT→9, LIN→10, RIN→13.<br>**Board copper:** removed the pad-to-pad links. Re-routed RMIC from pad 5 (F.Cu), ROUT from pad 9 (F.Cu) and RIN from pad 13 (B.Cu), because their traces used to leave from the switch pad. Zones refilled.<br>**Mic:** tip (pin 2) carries the signal through C73; ring (pin 5) gets bias through R64 2 kΩ (Sound Blaster/Crystal convention). Before the fix, a mono (TS) mic plug grounded the ring, and the closed switch then grounded the tip as well. See §2. |
 | 9 | **U6 PCIe bridge: PI7C9X118SL → PI7C9X113SLFDE** | Pin-for-pin replacement for the obsolete part. Value, symbol name, datasheet link and a Digi-Key note changed. Footprint, copper and netlist are unchanged. See §3. |
 | 10 | **Inner copper 0.5 oz → 1 oz** | Extra margin for the main 5 V trace. In1 and In2 set to 1 oz in the board stackup, with the core reduced so the total stays 1.6 mm. No traces moved. **It must also be selected in the JLC order,** see §4. |
+| 11 | PCIe net labels corrected | + and − swapped in the names of `/PE0_CLK±`, `/PE0_CLK±_` and `/PE0_TX±`, so they now match the SOM's pin names. Names only: same connections, same copper. |
 
 ### Project library (`llama_shared.kicad_sym` / `llama_shared.pretty`)
 
 - **Symbol library:** upgraded to KiCad 10 format.
 - **Added:** footprints `P_CONN_01X05`, `P_CONN_01X09` and `LOGO_retrodreams`, plus symbols `P_MT32PI` and `P_MT32PI_GND` (for J13/J42).
 - **Footprints refreshed from the board:** J_CONN_WAVETABLE, J_CONN_RPI_SMD, J_CONN_RPI_SMD_PI3, J_WEMOS_D1_MINI, U_EMC2303, U_QFN40P700X700X90-57N, T_PULSE_H1102NL, J_USB_A_ETH_C3000093, J_PS2_KMDGX, J_USB_A_C456021, J_AUDIO_ABA-JAK-027-K24, J_TE_5145263-3, J_TOSLINK_ZGY133T10 and P_CONN_01X05. The board copies were treated as the correct, tested versions.
+- **Added for the OPL3 module:** power symbols `FM5_*` and `FM6_*`; footprints `XO_SMD7050`, `U_SOIC-14_3.9x8.7mm_P1.27mm` and the `PANEL_*` breakaway tabs, corners and fiducials. All copied from the module's own files.
 - **U_RP2040 symbol:** replaced with the schematic's copy (pin 45 is power output).
 
 ### OPL3 module (`opl3module/`)
@@ -41,14 +43,22 @@ The values below were confirmed on real hardware.
 
 - **Op-amps:** U3, U6, U9, U12, U15 and U18 changed from TL074 to **MCP6024**. The TL074 can't run on the module's single +5 V rail. The symbol graphic is still U_TL074, which is pin-compatible.
 - **Resistors:** R2/3, R7/8, R12/13, R17/18, R22/23 and R27/28 changed from 6.8 kΩ to **100 Ω**. The 8.2 kΩ resistors (R4/5, R9/10, …) are unchanged.
-- **Scope:** value fields only, in both schematic and board.
+- **Scope of the two changes above:** value fields only, in both schematic and board.
+- **Library cleanup (2026-12-31):** the module now has its own library tables, pointing at the shared `llama_shared` library one folder up. The 29 unnamed panel pieces (tabs, corners, fiducials) now have names and are marked board-only. The netlist, drill files and copper are unchanged.
 
 ### Check results after these changes
+
+**Main board**
 
 - **ERC: 1 warning.** U4's VSS pin sits on −12 V, which is expected.
 - **DRC: 0 errors, 0 unconnected, schematic/board parity OK.** 16 warnings remain:
   - 8 library-version notes: F1–F7 fuses and U5 differ from KiCad 10's own libraries. The pads are identical; only the drawings differ.
   - 8 isolated copper islands on the breakaway panel frame. These are intentional.
+
+**OPL3 module**
+
+- **ERC: 0 warnings** (was 444).
+- **DRC: 0 errors, 0 unconnected, schematic/board parity OK** (was 57 parity warnings). 8 warnings remain (was 151), all isolated copper on the panel frame.
 
 ---
 
@@ -63,7 +73,7 @@ Checked against DMP's SOM-128-EX schematic and the bridge datasheet.
 - **REFCLK:** swapped (A45 CLK− → C85 → REFCLKP). It's an AC-coupled clock, so this only shifts it 180°, and Rev F boards work. Fix it only if PCIe gets re-routed anyway.
 - **C84/C85 (0.1 µF in series on REFCLK):** required by the bridge datasheet. Correct.
 - **SOM TX coupling caps:** already on the SOM, so the carrier board doesn't need its own.
-- **Net labels are backwards** (e.g. `/PE0_CLK+` sits on the CLK− pin). This is cosmetic.
+- **Net labels:** they were backwards (e.g. `/PE0_CLK+` sat on the SOM's CLK− pin). Corrected on 2026-12-31. The names now follow the SOM pins, so `/PE0_TX±` and `/PE0_CLK±_` meet the opposite-polarity pins at U6. That is the swap described above, not a new error.
 - **Trace impedance:** DMP specifies 100 Ω differential. The board's PCIe pairs are 0.127 mm traces with a 0.178 mm gap, about 110–135 Ω. The PE0_RX pair also has about 5 mm of length mismatch, PCIe TX and CLK about 2 mm, and SATA about 2.7 mm. It works, but with little margin.
 
 ### CS4237B sound chip: S/PDIF vs joystick B
@@ -150,7 +160,7 @@ The heating estimates disagree widely (IPC-2221 inner-layer rules give about +33
 2. **Widen the In2 5 V trunk** to about 5 mm, and/or add a parallel 5 V trace or pour on the bottom layer (B.Cu, 1 oz). Add more vias (3–6) where the rails change layers.
 3. **A 6-layer board with real power planes** would remove the problem completely, but it costs more per board and needs a full re-route.
 4. **Confirm on a Rev F board first:** run a heavy load (Pi 4, an AGP card, USB devices) and check the board surface over the trunk and around J1 with an IR thermometer. Also measure 5 V at the SOM and the USB ports.
-- **OPL3 module project:** still has 444 ERC and 151 DRC warnings, mostly broken library links.
+- **OPL3 module project:** had 444 ERC and 151 DRC warnings, mostly broken library links. Cleaned up on 2026-12-31.
 
 ### Mono audio bug: J14 audio jack wiring (found 2026-12-16)
 
@@ -300,8 +310,8 @@ Checked 2026-12-14.
 
 ### Housekeeping
 
-- [ ] **OPL3 module library cleanup** (444 ERC / 151 DRC warnings).
-- [ ] **Rename the backwards PCIe net labels** (`/PE0_CLK±`, `/PE0_TX±`). Labels only; no copper changes.
+- [x] **OPL3 module library cleanup.** Done 2026-12-31: ERC 444 → 0, DRC 151 → 8.
+- [x] **Rename the backwards PCIe net labels** (`/PE0_CLK±`, `/PE0_TX±`). Done 2026-12-31.
 - [ ] **Update F1–F7 and U5 from KiCad 10 libraries** to clear 8 DRC warnings. Only the outlines change.
 
 ### Research only
