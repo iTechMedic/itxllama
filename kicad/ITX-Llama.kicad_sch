@@ -7,7 +7,7 @@
 	(title_block
 		(title "ITX-Llama v1")
 		(date "2023-09-14")
-		(rev "F")
+		(rev "G")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
@@ -34330,12 +34330,6 @@
 		(uuid "7f8c5167-29a5-431d-bb93-ecd3b17b889e")
 	)
 	(junction
-		(at 220.98 364.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "80ad49a0-5bf3-48cb-aa3c-e52132b66762")
-	)
-	(junction
 		(at 220.98 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -34564,12 +34558,6 @@
 		(uuid "8e507f54-c984-4ee0-9fcf-c60c9af4fcb7")
 	)
 	(junction
-		(at 220.98 359.41)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8ea7d863-36fe-4705-8367-9cd28c9fb413")
-	)
-	(junction
 		(at 114.3 215.9)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -34610,12 +34598,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "926297c1-37d8-449e-837e-ef8e49262996")
-	)
-	(junction
-		(at 220.98 374.65)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "926c54e1-b23c-40e3-be6e-fd9fe04d19e4")
 	)
 	(junction
 		(at 726.44 130.81)
@@ -34730,12 +34712,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9bf9e28d-280c-4a98-802d-ed687207377a")
-	)
-	(junction
-		(at 220.98 354.33)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9c886de2-99ea-4286-aad5-873140b0cd0f")
 	)
 	(junction
 		(at 434.34 307.34)
@@ -35210,12 +35186,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c8828405-16d9-4d5f-a430-a7e21f42098c")
-	)
-	(junction
-		(at 220.98 369.57)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c8fa0a7e-dd3d-47f4-a4bc-e3695c856a7c")
 	)
 	(junction
 		(at 471.17 255.27)
@@ -35942,12 +35912,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f9fec5d9-42d9-4cbd-9865-fd68e9ed504a")
-	)
-	(junction
-		(at 220.98 379.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fa740114-b199-41c8-b498-dd5daa669746")
 	)
 	(junction
 		(at 160.02 580.39)
@@ -43092,26 +43056,6 @@
 			(type default)
 		)
 		(uuid "4de5597d-7585-4c60-92a3-9ef09ac2e8f3")
-	)
-	(wire
-		(pts
-			(xy 223.52 359.41) (xy 220.98 359.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4df1a9c7-e50a-4027-9da3-5583641cb818")
-	)
-	(wire
-		(pts
-			(xy 223.52 367.03) (xy 220.98 367.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4df4b5bc-844f-446d-89e8-0b4db31c3c2a")
 	)
 	(wire
 		(pts
@@ -52275,16 +52219,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 379.73) (xy 220.98 379.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b712558d-2942-4e42-9dc5-be4316dbc6af")
-	)
-	(wire
-		(pts
 			(xy 156.21 325.12) (xy 156.21 326.39)
 		)
 		(stroke
@@ -54505,16 +54439,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 369.57) (xy 220.98 369.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce75d667-3c61-4251-91a5-a447ad622bfd")
-	)
-	(wire
-		(pts
 			(xy 35.56 269.24) (xy 45.72 269.24)
 		)
 		(stroke
@@ -55182,16 +55106,6 @@
 			(type default)
 		)
 		(uuid "d67a7425-d9d9-4ed4-9768-00eeb28a46c4")
-	)
-	(wire
-		(pts
-			(xy 220.98 374.65) (xy 220.98 377.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d693fea7-c781-4b10-9f60-c5b07ee84ca1")
 	)
 	(wire
 		(pts
@@ -57115,16 +57029,6 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 356.87) (xy 220.98 354.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec71a7e9-0c4d-4b29-b455-5ad6d239968a")
-	)
-	(wire
-		(pts
 			(xy 464.82 224.79) (xy 464.82 222.25)
 		)
 		(stroke
@@ -57285,16 +57189,6 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 377.19) (xy 223.52 377.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee2ea8a8-4927-4692-a363-d328d2a271d0")
-	)
-	(wire
-		(pts
 			(xy 825.5 168.91) (xy 825.5 166.37)
 		)
 		(stroke
@@ -57372,16 +57266,6 @@
 			(type default)
 		)
 		(uuid "efc797ca-215e-408f-80b8-ccc4d70dd3bd")
-	)
-	(wire
-		(pts
-			(xy 223.52 356.87) (xy 220.98 356.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "efd92008-677e-4c84-a08e-ae1db49d9971")
 	)
 	(wire
 		(pts
@@ -58672,16 +58556,6 @@
 			(type default)
 		)
 		(uuid "fd05acd9-0ccb-4e96-83f9-8cd235645931")
-	)
-	(wire
-		(pts
-			(xy 220.98 367.03) (xy 220.98 364.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd121b4b-10f8-4f2f-9ec9-4108a4ab4ca7")
 	)
 	(wire
 		(pts
@@ -86278,7 +86152,7 @@
 				)
 			)
 		)
-		(property "Value" "CH559_PRG"
+		(property "Value" "BOOTSEL"
 			(at 565.15 513.08 0)
 			(effects
 				(font
@@ -94791,7 +94665,7 @@
 				)
 			)
 		)
-		(property "Footprint" "llama_shared:LOGO_llama"
+		(property "Footprint" "llama_shared:LLAMA_LOGO"
 			(at 320.04 462.28 0)
 			(effects
 				(font
@@ -97939,7 +97813,7 @@
 				)
 			)
 		)
-		(property "Footprint" "tinyllama:LOGO_retrodreams"
+		(property "Footprint" "llama_shared:LOGO_retrodreams"
 			(at 335.28 462.28 0)
 			(effects
 				(font
@@ -120234,6 +120108,566 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "llama_shared:C")
+		(at 500.38 295.91 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9afa8a91-c040-4143-8a08-a3df98c277ff")
+		(property "Reference" "C191"
+			(at 500.38 293.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 500.38 298.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "llama_shared:C_0402_1005Metric"
+			(at 500.38 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 500.38 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 500.38 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 500.38 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a3acb5bb-b435-4cd8-b6bd-20e595ca61f2")
+		)
+		(pin "2"
+			(uuid "31ec8cdd-6c9c-448a-a8f5-f1d82dc46d97")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "C191")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "llama_shared:-12V")
+		(at 500.38 292.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3a0f029e-1175-4767-bbb3-062b6ce0db28")
+		(property "Reference" "#PWR0352"
+			(at 500.38 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "-12V"
+			(at 500.38 288.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 500.38 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 500.38 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 500.38 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "372551f6-85e8-4bcb-a45f-729f26c87094")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "#PWR0352")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "llama_shared:GND")
+		(at 500.38 299.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "10346ef4-9bb4-44b7-981d-f551ae310014")
+		(property "Reference" "#PWR0353"
+			(at 500.38 304.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 500.38 303.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 500.38 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 500.38 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 500.38 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7a4d2354-ff4c-49c6-85e1-3c75d5a6f0fb")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "#PWR0353")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Rev G: -12V decoupling at U4 pin 10"
+		(exclude_from_sim no)
+		(at 487.68 285.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "762cb4c2-3453-4edb-8514-c6edead98cd1")
+	)
+	(symbol
+		(lib_id "llama_shared:C")
+		(at 99.06 543.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "99bc4d79-962c-4fcb-ac0f-f0396a06c5ba")
+		(property "Reference" "C192"
+			(at 99.06 541.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 99.06 546.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "llama_shared:C_0402_1005Metric"
+			(at 99.06 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 99.06 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3edca6aa-7bb6-4c6b-863c-94c900e9bc9c")
+		)
+		(pin "2"
+			(uuid "3b0ffcc0-cf8c-49e9-99ce-80eb13913940")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "C192")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "llama_shared:C")
+		(at 109.22 543.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1d76026a-498f-4cea-820e-e3b2ff2c188c")
+		(property "Reference" "C193"
+			(at 109.22 541.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10uF"
+			(at 109.22 546.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "llama_shared:C_0603_1608Metric"
+			(at 109.22 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C344022"
+			(at 109.22 543.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "68fff53c-c55c-4dd2-b231-ccd577385900")
+		)
+		(pin "2"
+			(uuid "a244871b-05c5-4e92-8bc7-8e6240fc786e")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "C193")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "llama_shared:-12V")
+		(at 99.06 539.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3a8e5f5a-24f0-4158-90fd-a1c7fad03317")
+		(property "Reference" "#PWR0354"
+			(at 99.06 542.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "-12V"
+			(at 99.06 535.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 539.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 539.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 539.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1b372826-a4c8-4aba-91be-2583534f5904")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "#PWR0354")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "llama_shared:GND")
+		(at 99.06 547.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dfa7698d-125d-4c13-a5e4-f54cd1acbd91")
+		(property "Reference" "#PWR0355"
+			(at 99.06 552.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 99.06 551.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 99.06 547.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 547.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 547.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3414618e-e8af-4419-bfc5-cf329e69e527")
+		)
+		(instances
+			(project "ITX-Llama"
+				(path "/791931dd-db1e-41b7-962f-d560e0c7be07"
+					(reference "#PWR0355")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 99.06 539.75) (xy 109.22 539.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da27318a-e0c3-4acb-975e-a573deef87ff")
+	)
+	(wire
+		(pts
+			(xy 99.06 547.37) (xy 109.22 547.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d985c8e-f764-4de5-aca4-52b52687a439")
+	)
+	(text "Rev G: J23 -12V"
+		(exclude_from_sim no)
+		(at 93.98 533.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d415ef09-f3cb-4187-af82-b96339d96760")
+	)
+	(no_connect
+		(at 223.52 359.41)
+		(uuid "93e0ccbf-33e0-419b-9706-af9f5660f37f")
+	)
+	(no_connect
+		(at 223.52 356.87)
+		(uuid "8f6928ed-334e-4e4a-ad28-5c879b1d9190")
+	)
+	(no_connect
+		(at 223.52 369.57)
+		(uuid "5d9ea312-7117-4e97-b84b-c4c0b0b07c8e")
+	)
+	(no_connect
+		(at 223.52 367.03)
+		(uuid "b674ce49-f1c7-4e11-8ef1-5a088580c2f0")
+	)
+	(no_connect
+		(at 223.52 379.73)
+		(uuid "a2b5cb6b-d24c-42fc-a4b1-282197444f1b")
+	)
+	(no_connect
+		(at 223.52 377.19)
+		(uuid "5473f8dc-0fe8-440d-b3a6-2df7053b9aa8")
 	)
 	(sheet_instances
 		(path "/"

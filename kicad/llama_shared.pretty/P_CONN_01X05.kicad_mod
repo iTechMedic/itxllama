@@ -1,0 +1,142 @@
+(footprint "P_CONN_01X05"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Pin Header, 4x1, 2.54mm pitch")
+	(tags "CONN 4x1")
+	(property "Reference" "REF**"
+		(at 7.51 0.04 270)
+		(layer "F.SilkS")
+		(uuid "8d04553b-9e29-46c6-a66d-610f22756028")
+		(effects
+			(font
+				(size 1.016 1.016)
+				(thickness 0.2032)
+			)
+		)
+	)
+	(property "Value" "MT32-PI-GND"
+		(at 0.51 -2.21 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "1d5502ae-388f-4aa9-878b-4fc8a52886ed")
+		(effects
+			(font
+				(size 1.016 0.9144)
+				(thickness 0.2032)
+				(italic yes)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 1.27 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "735b650b-d45a-4f0c-b61a-2e593f896b21")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 1.27 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6ce73a8a-48bb-4aba-9185-4fd17e43c396")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "Root")
+	(sheetfile "ITX-Llama.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -6.35 -1.27)
+		(end 6.35 -1.27)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b851452b-5846-45c2-bb66-125b69a89908")
+	)
+	(fp_line
+		(start -6.35 0.9)
+		(end -6.35 -1.27)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8634eb07-6bbc-4636-a9e4-3b4c3793f621")
+	)
+	(fp_line
+		(start 6.35 -1.27)
+		(end 6.35 0.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d7078ad7-07ff-4bc6-bec2-7c3a2520ab57")
+	)
+	(pad "1" thru_hole circle
+		(at -5.08 0)
+		(size 1.397 1.397)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "de597665-279a-49f8-949b-c07e295b5192")
+	)
+	(pad "2" thru_hole circle
+		(at -2.54 0)
+		(size 1.397 1.397)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "37c66025-cd49-47bc-aea4-ecf87479200a")
+	)
+	(pad "3" thru_hole circle
+		(at 0 0)
+		(size 1.397 1.397)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e1595968-fd41-4048-9b9c-6544b9de5e64")
+	)
+	(pad "4" thru_hole circle
+		(at 2.54 0)
+		(size 1.397 1.397)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "05561a7a-e47b-4156-aec5-b7ae095b7db6")
+	)
+	(pad "5" thru_hole circle
+		(at 5.08 0)
+		(size 1.397 1.397)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2ee3e885-3cc9-44c3-b9f6-8ac275033b65")
+	)
+	(embedded_fonts no)
+	(model "${KICAD6_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+		(offset
+			(xyz 5.08 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 90)
+		)
+	)
+)
