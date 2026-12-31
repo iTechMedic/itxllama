@@ -6,6 +6,11 @@ Newest first. All changes are relative to Rev F.
 
 ## 2026-12-31 — Move to GitHub
 
+- **Changed (main board):** U3 (CS4237B) paste openings reduced by about 42% to cut down on solder bridges; the long pads stay for hand soldering. Added pin 1 dots at U3 and U6, and alignment marks FID1–FID4 beside them. DRC and parity results are the same as before.
+- **Added (library):** footprint `FIDUCIAL_1mm_Mask2mm`; the U3 and U6 footprints updated to match the board.
+- **Decided:** drop optical audio on Rev G in favor of full joystick B support. The OPL3 data-bus buffer is no longer needed. Not drawn yet.
+- **Decided:** add a low-noise headphone amplifier to the line out to fix the low volume (notes §4). Not drawn yet.
+- **Research:** which ISA signals the SOM brings out, and why a full 16-bit ISA slot isn't possible (notes §2).
 - **Sourcing:** recorded the proposed OPL3 data-bus buffer, TI [SN74LVC245APWT](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC245APWT/1592206), in stock at Digi-Key. Notes only; not in the design yet.
 - **Research:** plan for running both joysticks, the OPL3 module and optical audio together (notes §2).
 - **Changed (main board):** U6 PCIe bridge from the obsolete PI7C9X118SL to **PI7C9X113SLFDE**. Pin-for-pin compatible; no copper or wiring changes. ERC, DRC and parity results are the same as before, and the netlist is identical.

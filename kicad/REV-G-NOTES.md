@@ -28,6 +28,7 @@ _Last updated: 2026-12-31_. Dated list of changes: [CHANGELOG.md](CHANGELOG.md).
 | 9 | **U6 PCIe bridge: PI7C9X118SL → PI7C9X113SLFDE** | Pin-for-pin replacement for the obsolete part. Value, symbol name, datasheet link and a Digi-Key note changed. Footprint, copper and netlist are unchanged. See §3. |
 | 10 | **Inner copper 0.5 oz → 1 oz** | Extra margin for the main 5 V trace. In1 and In2 set to 1 oz in the board stackup, with the core reduced so the total stays 1.6 mm. No traces moved. **It must also be selected in the JLC order,** see §4. |
 | 11 | PCIe net labels corrected | + and − swapped in the names of `/PE0_CLK±`, `/PE0_CLK±_` and `/PE0_TX±`, so they now match the SOM's pin names. Names only: same connections, same copper. |
+| 12 | **Easier assembly of U3 (sound chip) and U6 (bridge)** | **U3 paste openings cut from 0.30 × 2.475 mm to 0.27 × 1.6 mm** (about 42% less paste, to reduce solder bridges). The long copper pads are kept on purpose, for hand repair. Bold pin 1 dots added at U3 and U6. Four 1 mm alignment marks (FID1–FID4) added, two beside each chip. No traces or part positions changed. |
 
 ### Project library (`llama_shared.kicad_sym` / `llama_shared.pretty`)
 
@@ -80,18 +81,21 @@ Checked against DMP's SOM-128-EX schematic and the bridge datasheet.
 
 Source: datasheet DS213PP4.
 
+- **Decision (2026-12-31): drop optical on Rev G.** It goes away in favor of full joystick B support, so the SPS change and buffer chip below are no longer needed. Not drawn yet.
 - **S/PDIF enable:** set by CSPE (C4) plus SPE (I16). Output is on SDOUT, pin 67.
 - **Joystick-B button pins:** with SPE=1, FSYNC (69) and SCLK (62) are always outputs. A joystick-B button press would then short a driven pin.
 - **SDIN (64):** mixed into the DACs.
 - **SPS bit:** moves the serial port (optical) from the joystick-B pins to XD4–XD1, so optical and joystick B can work together. Those pins are the OPL3 module's data bus (J41) on Rev F, so it needs a buffer chip.
 - **Win98 driver:** `CWDAUDIO.INF` `EnableDSPSerialPort=4` turns optical out on; `0` turns it off.
-- **Proposed fix (not drawn yet):** turn SPS on, disconnect XD0–XD7 from J41, and connect the OPL3 data bus to the ISA data bus through a buffer (§3). Buffer: A side = D0–D7, B side = J41 FM_D0–7, OE = `/~{FM_CS}`, DIR = `/~{FM_RD}`, 3.3 V supply with 0.1 µF. Feed the optical buffer U16 pin 2 from U3 pin 5 instead of 67, and wire joystick B to J22 pins 10/11/13/14.
+- **Earlier plan, only needed if optical comes back:** turn SPS on, disconnect XD0–XD7 from J41, and connect the OPL3 data bus to the ISA data bus through a buffer (§3). Buffer: A side = D0–D7, B side = J41 FM_D0–7, OE = `/~{FM_CS}`, DIR = `/~{FM_RD}`, 3.3 V supply with 0.1 µF. Feed the optical buffer U16 pin 2 from U3 pin 5 instead of 67, and wire joystick B to J22 pins 10/11/13/14.
 - **Fallback:** one 3-pin jumper on pin 67 choosing joystick B or optical, with series resistors on the button lines.
 - **BIOS:** SPS is bit 0x04 of the fourth hardware config byte that the BIOS loads into the CS4237B at every boot. No EEPROM or separate app is needed. Rev F and Rev G would need different BIOS files: with SPS on, Rev F loses optical and the OPL3 module.
 
 ### Other review findings
 
 - **Sound card resources:** only IRQ7 and DRQ1/DACK1 reach the CS4237B, so Sound Blaster, MPU-401 and full-duplex WSS share them. About 20 SOM GPIOs are unused (GP51–55 sit next to the IRQ7 one). More IRQ/DMA lines depend on the Vortex86EX pin-mux.
+- **ISA signals on the SOM** (Vortex86EX datasheet Rev 1.3, §11.3.29, matched against the board wiring; not tested): the unused pins next to the Crystal's carry IRQ10/11/12/15 and TC (GP51–55), SA16–19 (GP40–43), SBHE and BALE (GP46–47), and MEMR, MEMW, IOCS16, MEMCS16 (GP32–35). IRQ3–6, SYSCLK, OSC and REFRESH are one more group, and SD8–15 another. Neither is assigned, and no 8-pin port is free.
+- **16-bit ISA:** the chip supports 16-bit transfers, but adding SD8–15 means giving up COM1 or the SD card. The only DMA channel brought out is DRQ1/DACK1, which the Crystal uses. There is no 16-bit DMA, so a slot would be partial at best. A buffer adds drive strength and 5 V levels, not missing signals.
 - **−12 V dependence:** the board needs −12 V from the ATX supply for U4 (serial) and J23 (wavetable). Many picoPSU-style supplies provide little or none.
 - **Hard-to-buy parts:**
   - CS4237B: discontinued; only surplus and broker stock remains.
@@ -186,6 +190,27 @@ The heating estimates disagree widely (IPC-2221 inner-layer rules give about +33
 - **Confirm on a real Rev F board:** power off, plug a 3.5 mm plug into the green jack, and measure between J14 pads 7 and 8 (or between C34's and C33's jack-side pads). About 0 Ω means confirmed; it should read open with no plug.
 - **Rev G fix: done (2026-12-17).** Pins 3/4, 7/8 and 11/12 are unconnected; only pins 2/5, 6/9 and 10/13 carry audio. See §1 change 8. Cost: nothing, a wiring change only.
 - **Field fix for existing Rev F boards:** cut or lift jack leg 23 *or* 24 (pad 7 or 8), and 33 *or* 34 (pad 11 or 12) for line-in.
+
+### U3 sound chip assembly: solder bridges and orientation (checked 2026-12-31)
+
+Checked to reduce solder bridges and wrong-way-round placement on U3.
+
+- **Correct as designed:** 0.5 mm pitch, 0.30 mm pad width, pin order and centering all match the CS4237B datasheet. The 0.20 mm gap between pads is above JLC's 0.13 mm minimum for black solder mask.
+- **Likely cause of bridges:** U3 uses KiCad's `HandSoldering` footprint. Its pads are 1 mm longer than standard (2.475 mm against 1.475 mm) and the paste openings matched them, so each pin got about 68% more paste than standard. Not proven; bent leads on old-stock chips can also cause bridges.
+- **Orientation:** the only pin 1 mark was a 0.12 mm hairline. The chip is no help: pin 1 is an ink dot or a dimple, and the package also has round molding marks.
+- **Fixed in Rev G:** see §1 change 12.
+- **Keep the long U3 pads.** Boards are repaired by hand, and about 1.4 mm of pad shows past each pin for the iron. Don't swap in the standard footprint.
+- **U6 bridge is harder to repair:** 0.4 mm pitch, shorter pads, and a pad underneath that needs hot air.
+- **Risk to watch:** less paste on a long pad can spread thin and leave a weak joint.
+- **More Rev F boards:** ask the assembler to reduce the U3 stencil openings the same way. This needs a new stencil but no board change.
+
+**When ordering Rev G**
+
+1. Generate new fabrication files. The Rev F ones still have the old paste openings.
+2. Ask the assembler to confirm the U3 paste openings (0.27 × 1.6 mm).
+3. Send a photo with pin 1 circled. In KiCad's top view it is the top pin on the left side, by the "U3" label.
+4. Check old-stock chips for bent or oxidized leads, and bake them.
+5. Inspect the first few boards for bridges and weak joints before running the rest.
 
 ---
 
@@ -285,7 +310,7 @@ Checked 2026-12-14.
 
 ### Buffer for the OPL3 data bus (proposed, not in the design yet)
 
-Lets the OPL3 module, both joysticks and optical audio work at the same time. See §2, "CS4237B sound chip".
+**Not needed now that optical is dropped (2026-12-31).** Kept for reference. Lets the OPL3 module, both joysticks and optical audio work at the same time. See §2, "CS4237B sound chip".
 
 - **Part:** TI **SN74LVC245APWT**, TSSOP-20, 0.65 mm pitch. [Digi-Key](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC245APWT/1592206).
 - **Stock and price (seen 2026-12-31):** 3,492 in stock. $1.50 for 1, $1.09 each at 10, about $0.83 each at 250.
@@ -312,11 +337,13 @@ Lets the OPL3 module, both joysticks and optical audio work at the same time. Se
 - [ ] **CS4237B supply:** test a small sample before buying more, and bake the chips before assembly. See §3.
 - [ ] **AGP slot (J5) supply:** JLC has 0 stock (pre-order ~$20). Check Mouser, Digi-Key and Newark for TE 5145263-3, or check an alternate slot's drawing against the footprint. See §3.
 - [ ] **SOM supply:** use the ICOP VEX-SOM. Get a confirmed quote and lead time from ICOP or WDL. Also ask about long-term supply, which DRAM it uses, and last-time-buy notices. See §3.
+- [ ] **U3 assembly check:** follow the ordering steps in §2 (paste openings, pin 1 photo, lead check, first-board inspection).
 - [ ] **Prototype test:** one board with the 113SL bridge, tested with DOS/Win98 PCI cards.
 
 ### Hardware improvements (optional)
 
-- [ ] **Joystick B + OPL3 + optical:** confirm SPS with a test BIOS on Rev F, then draw the buffer and joystick B parts. See §2 and §3.
+- [ ] **Drop optical and wire joystick B:** remove the optical jack (J38) and its buffer (U16), and wire U3 pins 67/64/69/62 to J22 pins 11/13/10/14 with small series resistors on the button lines. Turn optical off by default in the BIOS and set `EnableDSPSerialPort=0` in the Win98 driver. If optical is left on in software, U3 drives the joystick B pins.
+- [ ] **Line-out amplifier (low-noise headphone amp chosen 2026-12-31, not drawn yet):** U3's line out reaches the jack (J14) only through C33/C34 (10 µF). It is about 1 V RMS and rated for loads of 10 kΩ or more, so headphones and passive speakers are quiet, and into 32 Ω the capacitor alone cuts bass below about 500 Hz. Goal: more output with a low noise floor. Headphone amp candidate: MAX97220A at about 2x gain (+6 dB, about 2 V RMS), on 5 V. The full datasheet still needs checking.
 - [ ] **PCIe impedance and length re-route:** target 100 Ω differential and match each pair within about 0.13 mm. Optionally fix the REFCLK polarity at the same time. This is the biggest job; it improves margin rather than fixing a fault.
 - [x] **Strengthen the 5 V distribution:** 1 oz inner copper chosen for Rev G (§1 change 10). Widening the In2 trunk is optional extra margin. Check the trunk temperature on the Rev G prototype under heavy load. See §2 "Power rail capacity".
 - [ ] **On-board −12 V generation,** so the board works with supplies that lack −12 V. Otherwise leave it as is.
@@ -329,7 +356,7 @@ Lets the OPL3 module, both joysticks and optical audio work at the same time. Se
 
 ### Research only
 
-- [ ] **Extra IRQ/DMA lines for the CS4237B:** check the Vortex86EX pin-mux.
+- [ ] **Extra IRQ lines for the CS4237B:** IRQ10, 11, 12 and 15 are on unused SOM pins (IRQ12 is normally the PS/2 mouse). No second DMA channel exists. Would need board wiring plus BIOS changes. See §2.
 
 ---
 
@@ -337,7 +364,7 @@ Lets the OPL3 module, both joysticks and optical audio work at the same time. Se
 
 These are not planned for now.
 
-- **Full joystick B support.** The simple plan was to wire CS4237B pins 69/62/64 to DA15 pins 10/14/13 and add a jumper choosing between optical and joystick B. Shelved 2026-12-13. Wanted again as of 2026-12-31; the new plan is in §2.
+- **Full joystick B support.** The simple plan was to wire CS4237B pins 69/62/64 to DA15 pins 10/14/13 and add a jumper choosing between optical and joystick B. Shelved 2026-12-13. Wanted again as of 2026-12-31, with optical dropped; see §4.
 - **CS4237B S/PDIF / joystick 4-way jumper** (see §2). Shelved 2026-12-13.
 - **ESD protection** on USB, PS/2, serial, game port and audio. Shelved 2026-12-13. The research is kept in §3. The GD75232 serial chip is the weakest point (1.5 kV HBM).
 
