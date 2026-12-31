@@ -83,7 +83,7 @@ Source: datasheet DS213PP4.
 - **−12 V dependence:** the board needs −12 V from the ATX supply for U4 (serial) and J23 (wavetable). Many picoPSU-style supplies provide little or none.
 - **Hard-to-buy parts:**
   - CS4237B: discontinued; only surplus and broker stock remains.
-  - SOM: single source (DMP).
+  - SOM: single source (DMP/ICOP), now sold as the ICOP VEX-SOM.
   - ATtiny84: a DIP part that has to be hand-programmed.
 - **Stackup:** 4-layer JLC 1.6 mm. Outer layers are 1 oz (35 µm). Inner layers were 0.5 oz (15.2 µm) up to Rev F and are **1 oz (30.4 µm nominal) in Rev G**.
   - In1 is solid GND.
@@ -210,9 +210,9 @@ The **PI7C9X118SL** (datasheet DS40301 Rev 6-4, July 2025) is marked "PART OBSOL
 | ASMedia ASM1083 (LQFP-128) | Different pinout, 1.2 V core, known spurious-IRQ quirk. |
 | ITE IT8893E (LQFP-128) | Different pinout; lifecycle unknown. |
 
-### P1 SOM (Vortex86EX, `P_SOM-128-EX`): supply risk
+### P1 SOM (Vortex86EX, `P_SOM-128-EX`): now the ICOP VEX-SOM
 
-Checked 2026-12-14.
+**Use the ICOP VEX-SOM** (part number `VEX-SOM`). It is the current version of this module and fits the board with no changes. Pinout checked 2026-12-14; shop listings re-checked 2026-12-31.
 
 - **DMP shop:** the link in the main README (shop.dmp.com.tw/INT/products/25) now returns 404.
 - **ICOP VEX-SOM:** ICOP is DMP's sister company. This is a 400 MHz Vortex86EX with 128 MB DDR3 and 7.5 MB SPI flash, a 45×28 mm module with 2×64 pins at 1.27 mm pitch.
@@ -220,9 +220,9 @@ Checked 2026-12-14.
   - The README already says SOMs from DMP or ICOP work after flashing `ITXBIOS.ROM`.
   - An industrial-temperature version, VEX-SOM-X, also exists.
 - **Availability:**
-  - ICOP eShop: "Out of stock", price on request, standard lead time 10–15 business days.
-  - WDL Systems (US): $92, "Out of Stock -- Contact Us for Lead Time".
-  - These modules appear to be built to order, so ask ICOP for a batch quote and lead time.
+  - [ICOP eShop](https://icop-shop.com/product/vex-som/): listed, standard lead time 10–15 business days, price on request. The page still says "Out of stock" (2026-12-31).
+  - [WDL Systems (US)](https://www.wdlsystems.com/ICOP-VEX-SOM-Vortex86EX-128pin-CPU-Module-128MB-DDR3): $92 each, $84 at 100 or more. The page still says "Out of Stock -- Contact Us for Lead Time" (2026-12-31).
+  - The modules appear to be built to order, so get a quote and lead time in writing.
 - **No other drop-in module found.** No 128-pin Vortex86EX2 SOM exists as far as I could find. ICOP's EX2 module, the VEX2-DIP168 (600 MHz dual-core), has a different connector and pinout.
 
 **DDR3 risk (checked 2026-12-14):**
@@ -289,7 +289,7 @@ Checked 2026-12-14.
 - [ ] **Check stock on single-source parts:** SOM, CS4237B and PI7C9X113SL. Decide whether to send JLC the bridge.
 - [ ] **CS4237B supply:** test a small sample before buying more, and bake the chips before assembly. See §3.
 - [ ] **AGP slot (J5) supply:** JLC has 0 stock (pre-order ~$20). Check Mouser, Digi-Key and Newark for TE 5145263-3, or check an alternate slot's drawing against the footprint. See §3.
-- [ ] **SOM supply:** ask ICOP (or WDL/Contradata) about VEX-SOM lead time, long-term supply, which DRAM it uses, and last-time-buy notices. Update the dead DMP link in the main README to point at the ICOP VEX-SOM. See §3.
+- [ ] **SOM supply:** use the ICOP VEX-SOM. Get a confirmed quote and lead time from ICOP or WDL. Also ask about long-term supply, which DRAM it uses, and last-time-buy notices. See §3.
 - [ ] **Prototype test:** one board with the 113SL bridge, tested with DOS/Win98 PCI cards.
 
 ### Hardware improvements (optional)

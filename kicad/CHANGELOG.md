@@ -9,6 +9,7 @@ Newest first. All changes are relative to Rev F.
 - **Changed (main board):** U6 PCIe bridge from the obsolete PI7C9X118SL to **PI7C9X113SLFDE**. Pin-for-pin compatible; no copper or wiring changes. ERC, DRC and parity results are the same as before, and the netlist is identical.
 - **Changed (library):** symbol `U_PI7C9X118SL` renamed to `U_PI7C9X113SL`, and its wrong default footprint (a 100-pin TQFP) corrected.
 - **Sourcing:** Digi-Key carries U6 on tape and reel as [PI7C9X113SLFDEX](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDEX/7353540). Also noted on the part in KiCad.
+- **Sourcing:** the CPU module (P1) is now the ICOP **VEX-SOM**. Same 128-pin pinout, so no board change. Notes only.
 - **Changed (main board):** inner copper from 0.5 oz to **1 oz** in the board stackup, as extra margin for the 5 V trace. No layout change; DRC results are the same. **1 oz inner copper must also be selected when ordering.** Adds $18 on a 5-board order, about $0.35 per board at volume.
 - Rev G changes applied to `kicad/`, on top of Rev F.
 - Started this changelog.
