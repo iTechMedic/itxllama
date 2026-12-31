@@ -1,0 +1,47 @@
+# ITX-Llama Rev G — Changelog
+
+Newest first. All changes are relative to Rev F.
+
+**Status:** checked in KiCad (ERC, DRC and schematic/board parity). Not built or tested as a board yet. The files in `fabrication/` are still Rev F.
+
+## 2026-12-31 — Move to GitHub
+
+- Rev G changes applied to `kicad/`, on top of Rev F.
+- Started this changelog.
+- **Added (docs):** [REV-G-NOTES.md](REV-G-NOTES.md), with the findings, replacement parts and open items.
+- No further design changes.
+
+## 2026-12-17 — Mono audio fix
+
+- **Fixed (main board):** J14 plug-detect pins 3/4, 7/8 and 11/12 disconnected in the schematic and on the board. RMIC, ROUT and RIN re-routed from pads 5, 9 and 13.
+- **Added (docs):** map of the main 5 V path ([notes-images/5v-trunk.png](notes-images/5v-trunk.png)).
+
+## 2026-12-16 — Research only
+
+- Found the cause of the mono audio bug (J14 wiring).
+- Checked power rail capacity. The weak spot is the 2.29 mm 5 V trace on In2.
+- Priced 1 oz inner copper at JLC: +$18 on a 5-board order, about $0.35 per board at volume.
+
+## 2026-12-14 — Replacement parts
+
+- Identified PI7C9X113SLFDE as the drop-in replacement for the obsolete PCIe bridge U6. The part is **not yet changed** in the design.
+
+## Up to 2026-12-13 — First Rev G changes
+
+**Main board**
+- Changed the revision letter to G.
+- **Added:** −12 V decoupling. C191 (0.1 µF) at U4; C192 (0.1 µF) and C193 (10 µF) at J23.
+- **Fixed:** three zone-overlap DRC errors (zone priorities).
+- **Fixed:** LOGO1 and LOGO2 library links.
+- **Changed:** SW3 value `CH559_PRG` → `BOOTSEL` (label only).
+- **Changed:** silkscreen trimmed off pads on J23, T1, J17, J4, J18, J14, J5, J38 and J13.
+
+**Project library**
+- **Added:** `sym-lib-table`, `fp-lib-table` and the missing footprints and symbols.
+- **Changed:** 14 footprints refreshed from the board; U_RP2040 symbol synced; symbol library upgraded to KiCad 10 format.
+
+**OPL3 module**
+- **Changed:** op-amps U3, U6, U9, U12, U15 and U18 from TL074 to MCP6024.
+- **Changed:** R2/3, R7/8, R12/13, R17/18, R22/23 and R27/28 from 6.8 kΩ to 100 Ω.
+
+**Shelved:** joystick B, the S/PDIF jumper and ESD protection.
