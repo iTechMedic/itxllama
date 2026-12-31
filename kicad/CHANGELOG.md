@@ -6,10 +6,12 @@ Newest first. All changes are relative to Rev F.
 
 ## 2026-12-31 — Move to GitHub
 
+- **Changed (main board):** U6 PCIe bridge from the obsolete PI7C9X118SL to **PI7C9X113SLFDE**. Pin-for-pin compatible; no copper or wiring changes. ERC, DRC and parity results are the same as before, and the netlist is identical.
+- **Changed (library):** symbol `U_PI7C9X118SL` renamed to `U_PI7C9X113SL`, and its wrong default footprint (a 100-pin TQFP) corrected.
+- **Sourcing:** Digi-Key carries U6 on tape and reel as [PI7C9X113SLFDEX](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDEX/7353540). Also noted on the part in KiCad.
 - Rev G changes applied to `kicad/`, on top of Rev F.
 - Started this changelog.
 - **Added (docs):** [REV-G-NOTES.md](REV-G-NOTES.md), with the findings, replacement parts and open items.
-- No further design changes.
 
 ## 2026-12-17 — Mono audio fix
 
@@ -24,7 +26,7 @@ Newest first. All changes are relative to Rev F.
 
 ## 2026-12-14 — Replacement parts
 
-- Identified PI7C9X113SLFDE as the drop-in replacement for the obsolete PCIe bridge U6. The part is **not yet changed** in the design.
+- Identified PI7C9X113SLFDE as the drop-in replacement for the obsolete PCIe bridge U6. Changed in the design on 2026-12-31.
 
 ## Up to 2026-12-13 — First Rev G changes
 

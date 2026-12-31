@@ -111822,7 +111822,7 @@
 				)
 			)
 		)
-		(property "Value" "PI7C9X118SL"
+		(property "Value" "PI7C9X113SLFDE"
 			(at 0 10 45)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111835,7 +111835,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf"
 			(at 0 0 45)
 			(layer "F.Fab")
 			(hide yes)
@@ -111852,6 +111852,18 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7a25ead0-ab38-43c1-b1b0-2f1b275857c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Note" "Digi-Key, tape and reel: PI7C9X113SLFDEX"
+			(at 0 0 45)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed1da050-a455-4372-85c2-d2202a2741f6")
 			(effects
 				(font
 					(size 1.27 1.27)

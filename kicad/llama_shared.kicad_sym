@@ -38028,7 +38028,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "U_PI7C9X118SL"
+	(symbol "U_PI7C9X113SL"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -38045,7 +38045,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PI7C9X118SL"
+		(property "Value" "PI7C9X113SLFDE"
 			(at 0 -69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38055,7 +38055,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_QFP:TQFP-100-1EP_14x14mm_P0.5mm_EP5x5mm_ThermalVias"
+		(property "Footprint" "llama_shared:U_LQFP-128_14x14mm_P0.4mm_EP"
 			(at 0 -72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38066,7 +38066,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf"
 			(at -10.16 -34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38098,7 +38098,7 @@
 				)
 			)
 		)
-		(symbol "U_PI7C9X118SL_1_1"
+		(symbol "U_PI7C9X113SL_1_1"
 			(rectangle
 				(start -12.7 68.58)
 				(end 12.7 -68.58)
@@ -39677,7 +39677,7 @@
 				)
 			)
 		)
-		(symbol "U_PI7C9X118SL_2_1"
+		(symbol "U_PI7C9X113SL_2_1"
 			(rectangle
 				(start -11.43 38.1)
 				(end 11.43 -38.1)

@@ -4206,7 +4206,7 @@
 				)
 			)
 		)
-		(symbol "U_PI7C9X118SL_1"
+		(symbol "U_PI7C9X113SL_1"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4219,7 +4219,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "PI7C9X118SL"
+			(property "Value" "PI7C9X113SLFDE"
 				(at 0 -69.85 0)
 				(effects
 					(font
@@ -4227,7 +4227,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_QFP:TQFP-100-1EP_14x14mm_P0.5mm_EP5x5mm_ThermalVias"
+			(property "Footprint" "llama_shared:U_LQFP-128_14x14mm_P0.4mm_EP"
 				(at 0 -72.39 0)
 				(effects
 					(font
@@ -4236,7 +4236,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf"
 				(at -10.16 -34.29 0)
 				(effects
 					(font
@@ -4262,7 +4262,7 @@
 					)
 				)
 			)
-			(symbol "U_PI7C9X118SL_1_1_1"
+			(symbol "U_PI7C9X113SL_1_1_1"
 				(rectangle
 					(start -12.7 68.58)
 					(end 12.7 -68.58)
@@ -5841,7 +5841,7 @@
 					)
 				)
 			)
-			(symbol "U_PI7C9X118SL_1_2_1"
+			(symbol "U_PI7C9X113SL_1_2_1"
 				(rectangle
 					(start -11.43 38.1)
 					(end 11.43 -38.1)
@@ -28999,7 +28999,7 @@
 				)
 			)
 		)
-		(symbol "llama_shared:U_PI7C9X118SL"
+		(symbol "llama_shared:U_PI7C9X113SL"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -29012,7 +29012,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "PI7C9X118SL"
+			(property "Value" "PI7C9X113SLFDE"
 				(at 0 -69.85 0)
 				(effects
 					(font
@@ -29020,7 +29020,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_QFP:TQFP-100-1EP_14x14mm_P0.5mm_EP5x5mm_ThermalVias"
+			(property "Footprint" "llama_shared:U_LQFP-128_14x14mm_P0.4mm_EP"
 				(at 0 -72.39 0)
 				(effects
 					(font
@@ -29029,7 +29029,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf"
 				(at -10.16 -34.29 0)
 				(effects
 					(font
@@ -29055,7 +29055,7 @@
 					)
 				)
 			)
-			(symbol "U_PI7C9X118SL_1_1"
+			(symbol "U_PI7C9X113SL_1_1"
 				(rectangle
 					(start -12.7 68.58)
 					(end 12.7 -68.58)
@@ -30634,7 +30634,7 @@
 					)
 				)
 			)
-			(symbol "U_PI7C9X118SL_2_1"
+			(symbol "U_PI7C9X113SL_2_1"
 				(rectangle
 					(start -11.43 38.1)
 					(end 11.43 -38.1)
@@ -83337,7 +83337,7 @@
 		)
 	)
 	(symbol
-		(lib_id "llama_shared:U_PI7C9X118SL")
+		(lib_id "llama_shared:U_PI7C9X113SL")
 		(at 532.13 76.2 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -83354,7 +83354,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PI7C9X118SL"
+		(property "Value" "PI7C9X113SLFDE"
 			(at 532.13 116.84 0)
 			(effects
 				(font
@@ -83371,7 +83371,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf"
 			(at 521.97 110.49 0)
 			(effects
 				(font
@@ -83381,6 +83381,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 532.13 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "Digi-Key, tape and reel: PI7C9X113SLFDEX"
 			(at 532.13 76.2 0)
 			(effects
 				(font
@@ -108646,8 +108655,8 @@
 		)
 	)
 	(symbol
-		(lib_name "U_PI7C9X118SL_1")
-		(lib_id "llama_shared:U_PI7C9X118SL")
+		(lib_name "U_PI7C9X113SL_1")
+		(lib_id "llama_shared:U_PI7C9X113SL")
 		(at 431.8 119.38 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -108664,7 +108673,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PI7C9X118SL"
+		(property "Value" "PI7C9X113SLFDE"
 			(at 431.8 190.5 0)
 			(effects
 				(font
@@ -108681,7 +108690,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf"
 			(at 421.64 153.67 0)
 			(effects
 				(font
@@ -108691,6 +108700,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 431.8 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Note" "Digi-Key, tape and reel: PI7C9X113SLFDEX"
 			(at 431.8 119.38 0)
 			(effects
 				(font

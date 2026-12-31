@@ -25,6 +25,7 @@ _Last updated: 2026-12-31_. Dated list of changes: [CHANGELOG.md](CHANGELOG.md).
 | 6 | Logo links fixed | LOGO1 → `llama_shared:LLAMA_LOGO`. LOGO2 → `llama_shared:LOGO_retrodreams`; it used to point at the TinyLlama library. This cleared the long-standing schematic/board mismatch. |
 | 7 | Silkscreen trimmed off pads | Outline lines crossing pads were cut back (0.1 mm margin) on J23, T1, J17, J4, J18, J14, J5 and J38. J13 lost its duplicate bottom edge; it now shares J42's line. |
 | 8 | **Mono audio bug fixed (J14)** | The plug-detect switch pins **3/4 (mic), 7/8 (line out) and 11/12 (line in)** are now unconnected (no-connect flags in the schematic, no net on the board). Each audio net now reaches only its real contact pin: LMIC→2, RMIC→5, LOUT→6, ROUT→9, LIN→10, RIN→13.<br>**Board copper:** removed the pad-to-pad links. Re-routed RMIC from pad 5 (F.Cu), ROUT from pad 9 (F.Cu) and RIN from pad 13 (B.Cu), because their traces used to leave from the switch pad. Zones refilled.<br>**Mic:** tip (pin 2) carries the signal through C73; ring (pin 5) gets bias through R64 2 kΩ (Sound Blaster/Crystal convention). Before the fix, a mono (TS) mic plug grounded the ring, and the closed switch then grounded the tip as well. See §2. |
+| 9 | **U6 PCIe bridge: PI7C9X118SL → PI7C9X113SLFDE** | Pin-for-pin replacement for the obsolete part. Value, symbol name, datasheet link and a Digi-Key note changed. Footprint, copper and netlist are unchanged. See §3. |
 
 ### Project library (`llama_shared.kicad_sym` / `llama_shared.pretty`)
 
@@ -178,11 +179,13 @@ The heating estimates disagree widely (IPC-2221 inner-layer rules give about +33
 
 The **PI7C9X118SL** (datasheet DS40301 Rev 6-4, July 2025) is marked "PART OBSOLETE". It was discontinued on 2025-07-10, with a Digi-Key last-time-buy date of 2025-09-10. JLC C1546923 had 1 left.
 
-**Replacement: PI7C9X113SLFDE. True drop-in, verified against datasheet DS40300 Rev 7 (Jan 2026).**
+**Replacement: PI7C9X113SLFDE. Now used in Rev G** (changed 2026-12-31). Pin-for-pin compatible, checked against datasheet DS40300 Rev 7-2 (Jan 2026).
 
-- **Pinout:** all 128 pins and the exposed pad are identical. Pins 3 and 5 are named SMBCLK/SMBDAT instead of SCL/SDA but do the same job.
+- **Pinout:** all 128 pins and the exposed pad (129) compared one by one between the two datasheets, and against our symbol and board nets. 127 names are identical. Pins 3 and 5 are named SMBCLK/SMBDAT instead of SCL/SDA but do the same job here.
+- **Package:** same 14 × 14 mm body, 16 × 16 mm lead span, 0.4 mm pitch and lead size, so the footprint is unchanged.
+- **Exposed pad size not given:** the 113SL text and pin table list an exposed ground pad, but its drawing doesn't show or size it. The 118SL's is 5.10–5.99 mm, and our footprint uses 5.2 mm. Check it on a real chip.
 - **Power:** same 1.1–1.2 V core and analog rails, so the existing +1.15 V rail works unchanged.
-- **Straps:** the TM0/TM1 and REQ straps work the same way. TM0 is tied to GND on this board, so it runs in EEPROM mode, the same as today. No EEPROM is fitted on the bridge, only pull-ups R79/R80, so both chips boot with their built-in defaults.
+- **Straps:** pin 128 (TM0) is the only pin with a new function: high now selects SMBus, which was reserved on the 118SL. This board ties TM0 and TM1 to GND, which selects EEPROM mode, the same as today. No EEPROM is fitted on the bridge, only pull-ups R79/R80, so both chips boot with their built-in defaults.
 - **IDs:** same vendor 12D8, device E113, revision 00 and class code, so the BIOS, DOS and Win98 see the same device. `ITXBIOS.ROM` contains no bridge-specific ID reference. **No BIOS change is needed.**
 - **Differences, all harmless:**
   - Buffer: 10 KB instead of 8 KB (larger upstream read buffer).
@@ -191,7 +194,7 @@ The **PI7C9X118SL** (datasheet DS40301 Rev 6-4, July 2025) is marked "PART OBSOL
   - Power: about 350 mW typical, versus under 400 mW.
   - Temperature: industrial −40 to 85 °C, versus 0 to 75 °C.
 - **Lifecycle:** marked "not recommended for new designs" in 03/2025, then **that label was removed in 01/2026**. Keep an eye on it.
-- **Availability (search snapshot, 2026-12-14):** Digi-Key about $10 each, with PI7C9X113SLFDEX about 2,900 in stock. A JLC/LCSC listing is not confirmed; if they don't carry it, send JLC the parts.
+- **Where to buy:** Digi-Key carries it on **tape and reel** as [PI7C9X113SLFDEX](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDEX/7353540) ("X" = tape/reel; same chip). It's the only orderable part number in the current datasheet. Search results also show cut tape and Digi-Reel for small quantities, and 1,000-piece reel pricing. Stock figures varied between Digi-Key's regional pages (2026-12-31), so check the live page. A JLC/LCSC listing is not confirmed; if they don't carry it, send JLC the parts.
 - **Risk:** possible undocumented silicon differences. Build and test one board with your usual PCI cards in DOS and Win98 before a batch.
 
 **Alternatives considered (all need a redesign, so not recommended):**
@@ -275,7 +278,7 @@ Checked 2026-12-14.
 ### Required before ordering Rev G
 
 - [x] **Fix the mono audio bug:** done in Rev G (§1 change 8). Still worth running the continuity test on a Rev F board to confirm the diagnosis, and checking stereo on the Rev G prototype.
-- [ ] **Change U6 to PI7C9X113SLFDE:** update the value and BOM/LCSC fields in the schematic and board. Footprint and wiring stay the same.
+- [x] **Change U6 to PI7C9X113SLFDE:** done 2026-12-31 (§1 change 9). Order as PI7C9X113SLFDEX (reel) from Digi-Key.
 - [ ] **Open and save the schematic in KiCad 10** to finish the format upgrade.
 - [ ] **Generate Rev G fabrication files** (Gerbers, BOM, pick-and-place) for both the main board and the OPL3 module. The files in `kicad/fabrication/` are Rev F. Refill zones (press B) before plotting.
 - [ ] **Check stock on single-source parts:** SOM, CS4237B and PI7C9X113SL. Decide whether to send JLC the bridge.
@@ -320,7 +323,7 @@ These are not planned for now.
 - [PI7C9X113SL datasheet](https://www.diodes.com/assets/Datasheets/PI7C9X113SL.pdf)
 - [PI7C9X111SL datasheet](https://www.diodes.com/assets/Datasheets/PI7C9X111SL.pdf)
 - [DMP SOM-128-EX schematic](https://static.chipdip.ru/lib/164/DOC001164932.pdf)
-- [Digi-Key PI7C9X113SLFDE](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDE/4739234)
+- [Digi-Key PI7C9X113SLFDEX (tape and reel)](https://www.digikey.com/en/products/detail/diodes-incorporated/PI7C9X113SLFDEX/7353540)
 - [ICOP VEX-SOM user manual Rev 2.0 (pinout)](https://www.contradata.it/wp-content/uploads/2024/09/user-manual-vex-som-rev2-0.pdf)
 - [ICOP eShop VEX-SOM](https://icop-shop.com/product/vex-som/)
 - [WDL Systems VEX-SOM](https://www.wdlsystems.com/ICOP-VEX-SOM-Vortex86EX-128pin-CPU-Module-128MB-DDR3)
