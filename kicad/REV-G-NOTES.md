@@ -337,9 +337,29 @@ Checked 2026-12-14.
 | R138 | 10k 0402 1% | C60490 |
 | F1–F7 | BHFUSE BSMD0603-100-6V, 1 A hold / 2 A trip | C18203128 |
 | C127, C128, C195, C196 | 5.6 nF 0603 C0G 5% 50 V, Murata GRM1885C1H562JA01D | C440183 |
-| R134 | 220 Ω 1206 0.25 W | to choose |
-| R136 | 0 Ω 0603 | to choose |
+| R134 | 220 Ω 1206 1% 0.25 W, Yageo RC1206FR-07220RL | C137353 |
+| R136 | 0 Ω 0603, 0603WAF0000T5E | C21189 |
+| R124, R127, R128, R129, R131, R132 | 4.7k 0402 1% | C105871 |
+| R125, R126, R135 | 2.2k 0402 1% | C114762 |
+| R130, R133 | 1k 0402 1% | C11702 |
+| C194, C197 | 1 nF 0402 C0G 50 V | C76947 |
+| C198 | 0.1 µF 0402 X7R 16 V | C1525 |
 | OPL3 U3/6/9/12/15/18 | MCP6024 (replaces TL074) | — |
+
+### Part numbers changed from the Rev F order list (2026-12-31)
+
+All other part numbers that were blank in KiCad were copied from the Rev F order list. Each one was checked against the JLCPCB listing for value and size. Stock is JLCPCB's on 2026-12-31.
+
+| Ref | Rev F list | Rev G | Why |
+|---|---|---|---|
+| R39, R117 | C784580, 200 Ω 0.5% (10 in stock) | C25087, 200 Ω 1% (1.59 million) | Stock. These are in the speaker circuits, where 1% is fine. |
+| C30, C68 | C326881, 2.7 nF C0G 16 V (154) | C77034, 2.7 nF C0G 5% 50 V, Murata GRM1885C1H272JA01D (18,624) | Stock. Same value, size and material, higher voltage rating. |
+| J41 | C2685129, 2x10 socket (12) | C2897411, 2x10 socket, HCTL PM254-2-10-Z-8.5 (21,193) | Stock. Same 2.54 mm pitch and 8.5 mm height. Check the pin size against the 1.016 mm holes before ordering. |
+| U6 | C1546923, PI7C9X118SL | C1546877, PI7C9X113SLFDE (18) | Obsolete part, already replaced in Rev G. Digi-Key remains the main source. |
+
+**Out of stock or low at JLCPCB (not changed):** U3 CS4237B (0), U7 AP7165-SPG-13 (0), J4 PS/2 (0), J5 AGP (0), J17 USB/Ethernet (0), U6 (18), J14 audio jack (45), U11 EMC2303 (69), J42 (239).
+
+**No part number on purpose:** J35 (D1 Mini module, not in the Rev F order list), mounting holes, logos and the board outline.
 
 ### Buffer for the OPL3 data bus (proposed, not in the design yet)
 
@@ -373,12 +393,12 @@ Checked 2026-12-14.
 - Optical audio removed (J38, U16, C124, C163), joystick B wired to U3, and the game port, MIDI and audio 5 V protection parts added (R130–R136, U18, C198). **The game port and MIDI layout is approved for prototyping (2026-12-31).** Physical validation is outstanding: the prototype tests below are still open.
 - Raspberry Pi MIDI buffer added (U19, C199, R137, R138) and F1–F7 set to one part number
 - Full-size Pi header (J29) removed. The Pi Zero header (J24) stays; a full-size Pi needs an adapter, whose fit is not checked yet
+- Headphone amplifier added on the line out (U20, U21)
+- Game port (J22) moved 4 mm away from the serial port (J8)
 
 **Agreed, not drawn yet**
 
-- Headphone amplifier on the line out
 - Automatic external/internal line-in selection in place of jumpers J39/J40 (see below)
-- Move the game port (J22) and serial port (J8) slightly apart, into the space J38 leaves. Any existing rear I/O shield would no longer fit.
 - More 5 V trace improvements beyond the 1 oz copper (widen the In2 trunk where there is room)
 - BIOS: one file for Rev F and Rev G, with board revision detection (see below)
 
@@ -444,7 +464,15 @@ Checked 2026-12-14.
     - MIDI out shorted to ground and to 5 V for an hour each. Do this only on Rev G; Rev F has no protection on that pin.
   - **Windows 98 driver, still to change:** `EnableDSPSerialPort` is 4 in `CWDAUDIO.INF` and must be 0 on Rev G.
   - Part numbers R124–R127 and C194 match the `batch3/rev.g` branch.
-- [ ] **Line-out amplifier (low-noise headphone amp chosen 2026-12-31, not drawn yet):** U3's line out reaches the jack (J14) only through C33/C34 (10 µF). It is about 1 V RMS and rated for loads of 10 kΩ or more, so headphones and passive speakers are quiet, and into 32 Ω the capacitor alone cuts bass below about 500 Hz. Goal: more output with a low noise floor. Headphone amp candidate: MAX97220A at about 2x gain (+6 dB, about 2 V RMS), on 5 V. The full datasheet still needs checking.
+- [x] **Line-out amplifier (drawn 2026-12-31, not built):** U3's line out is about 1 V RMS and rated for loads of 10 kΩ or more, so headphones were quiet and lost bass. Rev G adds a stereo headphone amp between U3 and the jack (J14).
+  - **Chip:** U20, TI TPA6138A2PWR (LCSC C183097, TSSOP-14 with visible leads, so it can be hand-soldered). Stock on 2026-12-31: 2,764 at JLCPCB (Extended part), about $0.41 each. It replaces the earlier candidate MAX97220A, which had only 64 in stock and comes in a small leadless package. The DRV632 has the same pinout but is **not** a substitute: it needs a load of 600 Ω or more.
+  - **Gain:** 2x (+6 dB), up to about 2 V RMS into a line input or powered speakers. Set by R141/R139 and R142/R140. The chip is rated 40 mW into 32 Ω; the 15 Ω output resistors (R143, R144) take part of that. It is for headphones and powered speakers, not passive speakers.
+  - **Supply:** its own 3.3 V regulator, U21 (MIC5219-3.3YM5, already used elsewhere on the board), fed from `/+5V_AUDIO`.
+  - **Pops:** held muted for about 1–2 s at power-on (R147, C210) and muted when 5 V falls below about 3.9 V (R145, R146).
+  - **Layout:** everything sits over the analog ground. C33 and C34 are now the amp's input capacitors. C35 and C36 moved close to U3's outputs, as its datasheet asks.
+  - **Labels:** 15 of the small parts have no room for a printed label. Use the fabrication layer or a parts map when repairing.
+  - **To test on the prototype:** noise floor with and without the Pi and AGP card, level and bass into 32 Ω headphones, no loud pop at power on and off, channels not swapped, and no damage from a plug pulled out while playing.
+- [x] **Game port spacing (drawn 2026-12-31, not built):** J22 moved 4 mm toward the audio jack. The gap to the serial port (J8) is now about 4.2 mm (was 0.2 mm), measured between the connector outlines on the board. J8 stays. **Rev F rear I/O plates no longer fit the game port.** Check the gap with real plugs in both connectors on the prototype.
 - [ ] **PCIe impedance and length re-route:** target 100 Ω differential and match each pair within about 0.13 mm. Optionally fix the REFCLK polarity at the same time. This is the biggest job; it improves margin rather than fixing a fault.
 - [x] **Strengthen the 5 V distribution:** 1 oz inner copper chosen for Rev G (§1 change 10). Widening the In2 trunk is optional extra margin. Check the trunk temperature on the Rev G prototype under heavy load. See §2 "Power rail capacity".
 - [ ] **On-board −12 V generation,** so the board works with supplies that lack −12 V. Otherwise leave it as is.

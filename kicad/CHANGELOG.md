@@ -7,6 +7,13 @@ Newest first. All changes are relative to Rev F.
 ## 2026-12-31 — Move to GitHub
 
 - **Status:** the game port and MIDI layout is approved for prototyping. Physical validation is still outstanding.
+- **Fixed (parts data):** C172, C174 and C175 (10 µF on the +12 V rail) now use LCSC C344022 (25 V). The KiCad files listed C140782, a 47 µF 6.3 V part. The Rev F order list already had C344022. No layout or value changes.
+- **Fixed (parts data):** C179, C81, C82 and C83 (0.1 µF, 0402) now use LCSC C1525. The KiCad files listed a 30 pF part for C179 (C107004) and a 0603-size part for C81–C83 (C14663). The Rev F order list already had C1525. No layout or value changes.
+- **Added (parts data):** LCSC part numbers for the 310 parts that had none: 288 copied from the Rev F order list, 6 substituted and 16 chosen for parts new in Rev G. The substitutions and reasons are in the notes, "Parts added in Rev G". No layout or value changes.
+- **Added (main board):** stereo headphone amplifier on the line out: U20 (TI TPA6138A2), its own 3.3 V regulator U21, C200–C210, R139–R148 and D5. Gain is 2x. C33–C36 moved, values unchanged. Calculated, not bench tested (notes §4).
+- **Changed (main board):** game port J22 moved 4 mm away from the serial port, so the gap is about 4.2 mm (was 0.2 mm). Its tracks were re-routed at the connector. Rev F rear I/O plates no longer fit the game port.
+- **Added (library):** symbol `U_TPA6138A2`.
+- **Checked:** ERC, DRC and parity after these two changes: 0 errors, 0 unconnected, 0 schematic mismatches, and the same 16 DRC warnings and 1 ERC warning as before.
 - **Changed (parts data):** U18 and U19 now use LCSC C151394 (Diodes Inc. 74LVC1G17W5-7), because C7836 (TI SN74LVC1G17DBVR) was almost out of stock. C7836 stays as the approved alternative. Same pinout and package, no layout or value changes.
 - **Changed (docs):** the prototype test limit for the shared `MIDI_OUT` line is now low under 0.8 V, preferably under 0.5 V, and high over 3.4 V. U19 runs from 3.3 V and sets the low limit.
 - **Removed (main board):** the full-size Raspberry Pi header J29, with the tracks and vias that only led to it. The Pi Zero header J24 stays and is unchanged. A full-size Pi now needs an adapter.
