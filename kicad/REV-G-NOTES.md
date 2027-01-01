@@ -29,6 +29,8 @@ _Last updated: 2026-12-31_. Dated list of changes: [CHANGELOG.md](CHANGELOG.md).
 | 10 | **Inner copper 0.5 oz → 1 oz** | Extra margin for the main 5 V trace. In1 and In2 set to 1 oz in the board stackup, with the core reduced so the total stays 1.6 mm. No traces moved. **It must also be selected in the JLC order,** see §4. |
 | 11 | PCIe net labels corrected | + and − swapped in the names of `/PE0_CLK±`, `/PE0_CLK±_` and `/PE0_TX±`, so they now match the SOM's pin names. Names only: same connections, same copper. |
 | 12 | **Easier assembly of U3 (sound chip) and U6 (bridge)** | **U3 paste openings cut from 0.30 × 2.475 mm to 0.27 × 1.6 mm** (about 42% less paste, to reduce solder bridges). The long copper pads are kept on purpose, for hand repair. Bold pin 1 dots added at U3 and U6. Four 1 mm alignment marks (FID1–FID4) added, two beside each chip. No traces or part positions changed. |
+| 13 | **Buffer for the Raspberry Pi MIDI input** | U19 (74LVC1G17) with C199, R137 and R138 replaces the R99/R100 divider. It runs from the Pi's own 3.3 V. J24 is unchanged. See §2. |
+| 14 | **F1–F7 fuses standardized** | All seven carry LCSC C18203128 (BHFUSE BSMD0603-100-6V, 1 A hold / 2 A trip). F3 and F4 pointed to C207017, which trips at 1.8 A. |
 
 ### Project library (`llama_shared.kicad_sym` / `llama_shared.pretty`)
 
@@ -81,8 +83,9 @@ Checked against DMP's SOM-128-EX schematic and the bridge datasheet.
 
 Source: datasheet DS213PP4.
 
-- **Decision (2026-12-31): drop optical on Rev G.** It goes away in favor of full joystick B support, so the SPS change and buffer chip below are no longer needed. Not drawn yet.
-- **S/PDIF enable:** set by CSPE (C4) plus SPE (I16). Output is on SDOUT, pin 67.
+- **Decision (2026-12-31): drop optical on Rev G.** It goes away in favor of full joystick B support, so the SPS change and buffer chip below are no longer needed. Done in the schematic and on the board.
+- **S/PDIF enable:** needs both CSPE (C4) and SPE (I16). Output is on SDOUT, pin 67. **SPE is the bit that takes joystick B's pins;** CSPE only sets the S/PDIF format and does nothing alone.
+- **Joystick speed:** JR1/JR0 at I/O 538h bits 1–0, 00 slowest (default) to 11 fastest. Keep the other bits 0. The datasheet gives no times. It can be tried on Rev F from DOS with `DEBUG` (`o 538 01`).
 - **Joystick-B button pins:** with SPE=1, FSYNC (69) and SCLK (62) are always outputs. A joystick-B button press would then short a driven pin.
 - **SDIN (64):** mixed into the DACs.
 - **SPS bit:** moves the serial port (optical) from the joystick-B pins to XD4–XD1, so optical and joystick B can work together. Those pins are the OPL3 module's data bus (J41) on Rev F, so it needs a buffer chip.
@@ -90,6 +93,27 @@ Source: datasheet DS213PP4.
 - **Earlier plan, only needed if optical comes back:** turn SPS on, disconnect XD0–XD7 from J41, and connect the OPL3 data bus to the ISA data bus through a buffer (§3). Buffer: A side = D0–D7, B side = J41 FM_D0–7, OE = `/~{FM_CS}`, DIR = `/~{FM_RD}`, 3.3 V supply with 0.1 µF. Feed the optical buffer U16 pin 2 from U3 pin 5 instead of 67, and wire joystick B to J22 pins 10/11/13/14.
 - **Fallback:** one 3-pin jumper on pin 67 choosing joystick B or optical, with series resistors on the button lines.
 - **BIOS:** SPS is bit 0x04 of the fourth hardware config byte that the BIOS loads into the CS4237B at every boot. No EEPROM or separate app is needed. Rev F and Rev G would need different BIOS files: with SPS on, Rev F loses optical and the OPL3 module.
+
+### Raspberry Pi MIDI input: a buffer instead of a divider (2026-12-31)
+
+Rev F cuts the 5 V MIDI signal to 3.3 V with two resistors, R99 (20k) and R100 (10k). The low level then depends on the pull-up inside the Pi, and Raspberry Pi's documents disagree about it for the Pi 4:
+
+| Source | Pull-up at 3.3 V |
+|---|---|
+| [Pi 4 datasheet](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf) | 18k to 73k |
+| [GPIO documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html) (BCM2711) | 33k to 73k |
+| [Compute Module 4 datasheet](https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf) | 33k to 73k; its 18k figure is for 1.8 V |
+
+mt32-pi turns this pull-up on. The Pi 4 needs a low under 0.8 V.
+
+- **Calculated worst case, old divider:** 0.865 V with a 33k pull-up, 1.19 V with 18k. Both fail on paper. Rev F works in practice, so this is a margin problem, not a known fault.
+- **Calculated, other dividers:** 6.8k/10k passes at 33k but not at 18k. 4.7k/6.8k passes both, but loads U3 more. No divider stops current flowing into an unpowered Pi.
+- **With U19 (calculated):** the Pi sees about 0.29 V low and 2.87 V high, even with 18k pulls.
+- **Guaranteed by the [74LVC1G17 datasheet](https://www.diodes.com/assets/Datasheets/74LVC1G17.pdf):** the input accepts 5.5 V at any supply voltage, and leakage is at most ±10 µA with the supply at 0 V. It is specified from 1.65 V up. Below that the output is undefined, but it can't rise above the Pi's 3.3 V (calculated).
+- **R137 (1k)** limits the current if the Pi's pin is ever set as an output. **R138 (10k)** holds the Pi's 3.3 V net at 0 V when no Pi is fitted.
+- The buffer feeds J24, the only Pi header on Rev G.
+- **Clearance (calculated):** U19 is at most 1.45 mm tall and sits under the corner of a Pi Zero. J24's socket is 8.5 mm tall, so at least 7 mm is left. A standoff at that corner will not fit.
+- **Still to test:** see the prototype tests in §4.
 
 ### Other review findings
 
@@ -152,7 +176,7 @@ Source: datasheet DS213PP4.
    - The trunk's average temperature rise is the mV increase during the soak in percent ÷ 0.39 (°C).
    - Stop if the surface rises more than 40 °C.
 2. **Real-use current.** Use a DC clamp meter on all the red (5 V) ATX wires, under real use: SOM at its normal clock (no overclock), the Pi running MT32-Pi and playing MIDI, a game or 3D benchmark running on the AGP card, and USB devices plugged in. The bench test (step 1) covers the "what if" higher currents, so nothing needs to be stress-tested. This checks the 4.6 A / 6 A load assumptions. Also measure the orange wires (3.3 V) and yellow wires (12 V).
-3. **Real-use drop and heat.** Under the same load, measure mV between J1 pin 4 and J29 pin 2 (Pi header 5 V; predicted 16.7 mΩ × current) and between J1 pin 4 and J5 B2 (53 mΩ). Measure the surface temperature over the trunk after 30 min. To see the trunk's path in KiCad, highlight net VCC and show only In2.
+3. **Real-use drop and heat.** Under the same load, measure mV between J1 pin 4 and the Pi header's 5 V (Rev F: J29 pin 2, predicted 16.7 mΩ × current; J29 is removed on Rev G, so use J24 pin 2 there, not recalculated) and between J1 pin 4 and J5 B2 (53 mΩ). Measure the surface temperature over the trunk after 30 min. To see the trunk's path in KiCad, highlight net VCC and show only In2.
 
 The heating estimates disagree widely (IPC-2221 inner-layer rules give about +33 °C at 2 A; methods that account for the GND planes spreading heat give much less), so measurement is the deciding test.
 
@@ -306,6 +330,15 @@ Checked 2026-12-14.
 |---|---|---|
 | C191, C192 | 0.1 µF 0402 X7R 16 V | C1525 |
 | C193 | 10 µF 0603 X5R 25 V | C344022 |
+| U18 | Diodes Inc. 74LVC1G17W5-7, SOT-23-5, MIDI out buffer (Schmitt-trigger input) | C151394 (approved alternative: TI SN74LVC1G17DBVR, C7836) |
+| U19 | Diodes Inc. 74LVC1G17W5-7, SOT-23-5, Raspberry Pi MIDI input buffer | C151394 (approved alternative: TI SN74LVC1G17DBVR, C7836) |
+| C199 | 0.1 µF 0402 X7R 16 V | C1525 |
+| R137 | 1k 0402 1% | C11702 |
+| R138 | 10k 0402 1% | C60490 |
+| F1–F7 | BHFUSE BSMD0603-100-6V, 1 A hold / 2 A trip | C18203128 |
+| C127, C128, C195, C196 | 5.6 nF 0603 C0G 5% 50 V, Murata GRM1885C1H562JA01D | C440183 |
+| R134 | 220 Ω 1206 0.25 W | to choose |
+| R136 | 0 Ω 0603 | to choose |
 | OPL3 U3/6/9/12/15/18 | MCP6024 (replaces TL074) | — |
 
 ### Buffer for the OPL3 data bus (proposed, not in the design yet)
@@ -326,6 +359,38 @@ Checked 2026-12-14.
 
 ## 4. Still to do
 
+### Combined status (2026-12-31)
+
+**Done in the design files (not built yet)**
+
+- PCIe bridge changed to PI7C9X113SLFDE
+- Mono audio bug fixed (J14)
+- 1 oz inner copper set for the 5 V rail (must also be selected in the order)
+- −12 V filter capacitors added
+- U3 paste reduced; pin 1 dots and alignment marks added at U3 and U6
+- OPL3 module values corrected (MCP6024 op-amps, 100 Ω resistors) and its library cleaned up
+- PCIe net names, zone overlaps, logo links and silkscreen fixed
+- Optical audio removed (J38, U16, C124, C163), joystick B wired to U3, and the game port, MIDI and audio 5 V protection parts added (R130–R136, U18, C198). **The game port and MIDI layout is approved for prototyping (2026-12-31).** Physical validation is outstanding: the prototype tests below are still open.
+- Raspberry Pi MIDI buffer added (U19, C199, R137, R138) and F1–F7 set to one part number
+- Full-size Pi header (J29) removed. The Pi Zero header (J24) stays; a full-size Pi needs an adapter, whose fit is not checked yet
+
+**Agreed, not drawn yet**
+
+- Headphone amplifier on the line out
+- Automatic external/internal line-in selection in place of jumpers J39/J40 (see below)
+- Move the game port (J22) and serial port (J8) slightly apart, into the space J38 leaves. Any existing rear I/O shield would no longer fit.
+- More 5 V trace improvements beyond the 1 oz copper (widen the In2 trunk where there is room)
+- BIOS: one file for Rev F and Rev G, with board revision detection (see below)
+
+**Notes on the two new items**
+
+- **Line-in by jack sense:** J14's line-in switch (pads 11/12) is a single isolated contact that closes when a plug goes in (from the datasheet schema, not measured). It can't carry the audio itself; using it that way is what caused the mono bug. Use it only as a control signal, with a pull-up, driving a two-channel analog switch chip between the jack and `/INT_MIDI_L`/`/INT_MIDI_R`. The switch chip must suit signals that swing below ground, or sit on the biased side of the coupling capacitors. Side effect: a cable left plugged in mutes the internal Pi or wavetable input.
+- **One BIOS for both boards (goal, 2026-12-31):** Rev F and Rev G should share a single BIOS file. Two separate checks:
+  - **OPL3 module detection stays.** The BIOS already tests whether a module is fitted. With optical dropped, the module connects the same way on both boards and SPS stays off, so the same code works for both.
+  - **Board revision detection (new):** only sets the defaults. Rev G: joystick B on, optical off. Rev F: optical still available. A resistor to ground on one unused SOM GPIO would identify Rev G; Rev F has nothing on that pin, so the BIOS must turn on a pull-up before reading it. Choose the pin with the BIOS maintainer before layout.
+  - **Fallback:** without revision detection, one BIOS still works using the existing joystick menu option, set by hand.
+  - **Windows 98 driver:** the INF turns digital output on for every board (`EnableDSPSerialPort` = 4), which would undo the BIOS setting on Rev G. Set it to 0 in the shared driver; Rev F users who want optical can turn it back on in the registry.
+
 ### Required before ordering Rev G
 
 - [ ] **Select 1 oz inner copper in the JLC order.** The default is 0.5 oz, and the Gerber files don't set it. Order settings: 4 layers, 1.6 mm, outer copper 1 oz, **inner copper 1 oz**. Check it on the quote before paying.
@@ -343,6 +408,42 @@ Checked 2026-12-14.
 ### Hardware improvements (optional)
 
 - [ ] **Drop optical and wire joystick B:** remove the optical jack (J38) and its buffer (U16), and wire U3 pins 67/64/69/62 to J22 pins 11/13/10/14 with small series resistors on the button lines. Turn optical off by default in the BIOS and set `EnableDSPSerialPort=0` in the Win98 driver. If optical is left on in software, U3 drives the joystick B pins.
+  - **Schematic and board done 2026-12-31,** values from the CS4237B datasheet p. 103:
+
+    | Signal | U3 pin | J22 pin | Parts |
+    |---|---|---|---|
+    | JBB1 (button 1) | 69 | 10 | R124 4.7k pull-up, C197 1 nF, R128 4.7k series |
+    | JBB2 (button 2) | 62 | 14 | R127 4.7k pull-up, C194 1 nF, R129 4.7k series |
+    | JBCX (X axis) | 67 | 11 | R126 2.2k series, C195 5.6 nF, R130 1k at the chip |
+    | JBCY (Y axis) | 64 | 13 | R125 2.2k series, C196 5.6 nF |
+
+  - **Safe with an older BIOS or driver (by calculation, not bench tested):** R128–R130 are our addition, not in the datasheet. If software turns the serial port on (SPE = 1), U3 drives pins 62, 67 and 69. The resistors limit that to about 1.1 mA on the buttons and 5 mA peak on pin 67. Joystick B stops working until the setting is turned off, but the outputs stay well inside their ±50 mA limit.
+  - **Joystick A:** R131/R132 (4.7k) added in series with the buttons, matching joystick B.
+  - **MIDI out (J22 pin 12):** buffer U18 (74LVC1G17, Schmitt-trigger input) with R134 220 Ω. Pin 12 can stay shorted to ground or 5 V, as on old joysticks and splitters (23 mA expected, 25.1 mA and 132 mW worst case). **R134 must be 1206.** R135 (2.2k) pulls the buffer input up to 5 V, because U3 only guarantees 2.4 V high. The first choice, SN74LVC1G126 with 4.7k, did not guarantee a valid high with an unpowered Pi connected, and its input is not meant for slow edges.
+  - **MIDI in (J22 pin 15):** R133 1k in series. R89 stays on the connector side.
+  - **Audio 5 V:** on Rev F, FB1 and FB2 get 5 V only through the optical jack's pin. They now have their own net, `+5V_AUDIO`, fed through R136 (0 Ω) from the same 5 V track Rev F uses.
+  - **Timing parts:** the four 5.6 nF capacitors are now C0G 5% in 0603, and the four 2.2k resistors are 1%.
+  - **Layout:** R128, R129, R130 and R133 near U3, R131/R132 by J22, and U18, C198, R134 and R135 just past J41. JBB2 runs over ground for its whole length, because SideWinder 3-bit mode uses it for data. New parts stay about 2 mm or more from U3's pads, for hand soldering.
+  - **SideWinder:** Rev F connects only pins 2, 3, 6, 7, 12 and 15, so it has only proved the mode with one data line. The mode with three data lines is new on Rev G and needs its own test.
+  - **Measure on Rev F, probe only.** No parts are removed or changed. Put a 50k or 100k resistor between J22 pins 1 and 3 and scope J22 pin 3, which reaches U3 pin 68 through R92 (2.2k). Record the voltage at rest, the discharge, the lowest voltage and the switching voltage at all four speeds. An earlier note said near 0 V at rest proves R130 is fine. That was too strong; the discharge length and lowest voltage matter too.
+  - **Decide R130 on the Rev G prototype.** Compare 1k with 0 Ω by changing only R130. No trace is cut, and the same capacitor (C195) stays in place for both, because a different 5% capacitor would hide the effect. Use 0 Ω, 50k and 100k test resistors, and follow the SPE rules in the next point. Keep 1k if the shift is the same within 1 µs at all three and quick repeated reads match slow ones. Otherwise try 470 Ω. Calculated effect of 1k: readings 4.5–5.6 µs shorter, full discharge up to 28 µs instead of 2.6 µs.
+  - **SPE must stay off for the whole 0 Ω comparison, including during startup.** SPE is bit D1 of sound chip register I16. Clearing CSPE alone is not enough, because it only changes the output format.
+    - Use a test BIOS that cannot turn SPE on. The released BIOS turns it on at every boot by default, so it must not be used while R130 is 0 Ω.
+    - Prove it first with R130 still at 1k: scope J22 pins 10, 11 and 14 from power-on until DOS is up, over 5 cold boots and once with the BIOS settings at their defaults. No clocks or data may appear.
+    - Use cold boots and plain DOS only. A warm reboot does not reset the chip. Keep Windows 98 and its driver out of this test.
+    - Refit 1k before testing older BIOS versions, S/PDIF, or any driver that could turn the serial port on.
+  - **Test on the Rev G prototype (nothing below has been tested yet):**
+    - **F7 overload, with a current-limited setup only.** Never short the 5 V pin to ground with an ATX supply connected. F7 is rated 6 V and 40 A maximum fault current.
+      - Loose fuses first: bench supply at 5.0 V, limited to 8 A, through a 0.33 Ω 50 W resistor. It must hold 1 A for 15 minutes, trip at 2 A, trip within 0.1 s at 8 A (stop after 1 second), and read 0.30 Ω or less an hour later.
+      - Then on the board: an electronic load at 2.5 A through a 1 Ω 25 W resistor, from J22 pin 1 to pin 4, for 60 seconds at most. F7 must trip, the main 5 V must stay at 4.75 V or more, and the port must recover after cooling.
+      - Also measure the unpowered resistance from J1's 5 V, through F7 and J22, back to ground. An estimate puts a dead short right at the connector close to 40 A. At least 0.131 Ω in total keeps it within the rating.
+    - Shared `MIDI_OUT` line at the inputs of U18 and U19 (pin 2): low under 0.8 V, preferably under 0.5 V, and high over 3.4 V. U19 sets the low limit because it runs from 3.3 V.
+    - Pi MIDI level at J24 pin 10 with a Pi Zero 2 W and a Pi 4: low under 0.8 V, high over 2.0 V, never above the Pi's 3.3 V.
+    - Pi power-up, power-down, and Pi fitted but unpowered, all while MIDI is being sent. With no Pi, `/PI_3V3` should be 0.1 V or less.
+    - MIDI out through a passive cable into an older synth, and through an active adapter. R134 stays at 220 Ω, which gives about 3.9 mA (calculated) in a passive cable. The MIDI standard is built around 5 mA.
+    - MIDI out shorted to ground and to 5 V for an hour each. Do this only on Rev G; Rev F has no protection on that pin.
+  - **Windows 98 driver, still to change:** `EnableDSPSerialPort` is 4 in `CWDAUDIO.INF` and must be 0 on Rev G.
+  - Part numbers R124–R127 and C194 match the `batch3/rev.g` branch.
 - [ ] **Line-out amplifier (low-noise headphone amp chosen 2026-12-31, not drawn yet):** U3's line out reaches the jack (J14) only through C33/C34 (10 µF). It is about 1 V RMS and rated for loads of 10 kΩ or more, so headphones and passive speakers are quiet, and into 32 Ω the capacitor alone cuts bass below about 500 Hz. Goal: more output with a low noise floor. Headphone amp candidate: MAX97220A at about 2x gain (+6 dB, about 2 V RMS), on 5 V. The full datasheet still needs checking.
 - [ ] **PCIe impedance and length re-route:** target 100 Ω differential and match each pair within about 0.13 mm. Optionally fix the REFCLK polarity at the same time. This is the biggest job; it improves margin rather than fixing a fault.
 - [x] **Strengthen the 5 V distribution:** 1 oz inner copper chosen for Rev G (§1 change 10). Widening the In2 trunk is optional extra margin. Check the trunk temperature on the Rev G prototype under heavy load. See §2 "Power rail capacity".

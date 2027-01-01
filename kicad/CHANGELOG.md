@@ -6,6 +6,26 @@ Newest first. All changes are relative to Rev F.
 
 ## 2026-12-31 — Move to GitHub
 
+- **Status:** the game port and MIDI layout is approved for prototyping. Physical validation is still outstanding.
+- **Changed (parts data):** U18 and U19 now use LCSC C151394 (Diodes Inc. 74LVC1G17W5-7), because C7836 (TI SN74LVC1G17DBVR) was almost out of stock. C7836 stays as the approved alternative. Same pinout and package, no layout or value changes.
+- **Changed (docs):** the prototype test limit for the shared `MIDI_OUT` line is now low under 0.8 V, preferably under 0.5 V, and high over 3.4 V. U19 runs from 3.3 V and sets the low limit.
+- **Removed (main board):** the full-size Raspberry Pi header J29, with the tracks and vias that only led to it. The Pi Zero header J24 stays and is unchanged. A full-size Pi now needs an adapter.
+- **Added (parts data):** LCSC numbers for R137 (C11702), R138 (C60490) and C199 (C1525) in the schematic and on the board. Value, package, tolerance and rating checked against each LCSC listing.
+- **Changed (docs):** the R130 0 Ω test now requires the sound chip's serial port (SPE) to stay off from power-on, proven first with R130 at 1k. The F7 overload test now uses a current-limited setup instead of a short.
+- **Checked:** ERC, DRC and parity after these changes: 0 errors, 0 unconnected, 0 schematic mismatches, and the same 16 DRC warnings and 1 ERC warning as before.
+- **Changed (main board):** the Raspberry Pi MIDI input now has its own buffer, U19 (SN74LVC1G17, C7836), with C199 (0.1 µF), R137 (1k) and R138 (10k), powered from the Pi's 3.3 V. It replaces the R99/R100 divider, whose low level failed the Pi 4's limit by calculation. J24 and J29 are unchanged. Calculated, not bench tested.
+- **Fixed (main board):** F1–F7 all carry LCSC C18203128 (1 A hold, 2 A trip) in the schematic and on the board. F3 and F4 pointed to C207017, a 1.8 A trip part, so the "2 A" label was wrong for those two.
+- **Checked:** ERC, DRC and parity after these changes: 0 errors, 0 unconnected, 0 schematic mismatches, and the same 16 DRC warnings and 1 ERC warning as before.
+- **Changed (docs):** the R130 joystick test moves to the Rev G prototype. Rev F is only measured with a probe at the game port; no parts are changed on it.
+- **Changed (main board, layout review):** joystick B button 2 re-routed so it stays over ground all the way. New parts moved back to about 2 mm or more from the sound chip's pads, new vias kept at least 0.6 mm away, and C14 and C22 moved out by 0.7 mm and 0.5 mm. DRC: 0 errors, 0 unconnected, 0 schematic mismatches, and the same 16 warnings as before.
+- **Fixed (main board):** the MIDI out buffer U18 is now SN74LVC1G17 (was SN74LVC1G126), and its pull-up R135 is 2.2k (was 4.7k). The old pair did not guarantee a valid high in every case.
+- **Fixed (main board):** the F1–F7 fuse label now says 2 A trip (was 1.8 A), matching the part in the BOM.
+- **Changed (main board, layout):** board updated to match the schematic for the changes below. 4 parts removed, 19 added, 4 moved (R92, R93, C127, C128), and C14 shifted slightly (see above). The game port, OPL3 header and all OPL3 signal tracks are unchanged. DRC: 0 errors, 0 unconnected, 0 schematic mismatches, and the same 16 warnings as before. Since approved for prototyping (see Status above).
+- **Changed (main board):** optical audio removed (J38, U16, C124, C163) and joystick B wired to the game port (R124–R129, C194–C197).
+- **Changed (main board):** game port protection. R128/R129 are now 4.7k. Added R130 (1k) so an older BIOS or driver that turns S/PDIF on should not overload U3, R131/R132 (4.7k) on joystick A's buttons, a MIDI out buffer (U18, C198, R134, R135) that tolerates pin 12 shorted to ground, and R133 (1k) on MIDI in. Calculated, not bench tested.
+- **Changed (main board):** sound chip 5 V has its own net, `+5V_AUDIO`, through R136 (0 Ω). It used to pass through the optical jack's pin.
+- **Changed (main board):** the 5.6 nF joystick capacitors (C127, C128, C195, C196) are now C0G 5% in 0603, and the 2.2k axis resistors are 1%.
+- **Planned:** combined list of finished and agreed Rev G work added to the notes (§4). New items: automatic line-in selection, removing the full-size Pi header, moving the game and serial ports apart, and one shared BIOS for Rev F and Rev G with revision detection. None drawn yet.
 - **Changed (main board):** U3 (CS4237B) paste openings reduced by about 42% to cut down on solder bridges; the long pads stay for hand soldering. Added pin 1 dots at U3 and U6, and alignment marks FID1–FID4 beside them. DRC and parity results are the same as before.
 - **Added (library):** footprint `FIDUCIAL_1mm_Mask2mm`; the U3 and U6 footprints updated to match the board.
 - **Decided:** drop optical audio on Rev G in favor of full joystick B support. The OPL3 data-bus buffer is no longer needed. Not drawn yet.
