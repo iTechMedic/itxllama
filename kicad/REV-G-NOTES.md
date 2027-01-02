@@ -54,8 +54,8 @@ The values below were confirmed on real hardware.
 **Main board**
 
 - **ERC: 1 warning.** U4's VSS pin sits on −12 V, which is expected.
-- **DRC: 0 errors, 0 unconnected, schematic/board parity OK.** 16 warnings remain:
-  - 8 library-version notes: F1–F7 fuses and U5 differ from KiCad 10's own libraries. The pads are identical; only the drawings differ.
+- **DRC: 0 errors, 0 unconnected, schematic/board parity OK.** 18 warnings remain:
+  - 10 library-version notes: some footprints differ from the library copies.
   - 8 isolated copper islands on the breakaway panel frame. These are intentional.
 
 **OPL3 module**
@@ -164,7 +164,7 @@ mt32-pi turns this pull-up on. The Pi 4 needs a low under 0.8 V.
 - **12 V:** fine (about 1 A max to the slot).
 - **Pi header:** a single via carries most of the Pi's 5 V. Fine for a Pi Zero 2 (~0.5 A) or a typical Pi 4 (~1 A), marginal above 1.5 A.
 
-**Map of the 5 V path:** [notes-images/5v-trunk.png](notes-images/5v-trunk.png) (top view; the red line is the In2 trunk).
+To see the 5 V path in KiCad, highlight net VCC and show only In2.
 
 **How to verify on a Rev F board (power copper is the same as Rev G):**
 
@@ -379,7 +379,7 @@ All other part numbers that were blank in KiCad were copied from the Rev F order
 
 ## 4. Still to do
 
-### Combined status (2026-12-31)
+### Combined status (2027-01-01)
 
 **Done in the design files (not built yet)**
 
@@ -395,21 +395,36 @@ All other part numbers that were blank in KiCad were copied from the Rev F order
 - Full-size Pi header (J29) removed. The Pi Zero header (J24) stays; a full-size Pi needs an adapter, whose fit is not checked yet
 - Headphone amplifier added on the line out (U20, U21)
 - Game port (J22) moved 4 mm away from the serial port (J8)
+- Sound section spread out: U3 moved 10 mm down, amplifier U20 moved below J39/J40 and then another 8 mm down
+- Surge diodes on the ATX +5 V and +12 V inputs (D6, D7)
+- Resettable fuses on the header, Pi, wavetable and fan power pins (F8–F16)
+- Reverse-current blocking on the Pi header's 5 V (U22, Q12)
+- Static protection on USB, PS/2, serial and the audio jacks (not the game port)
+- Three power LEDs and 13 test points
+- Pull-ups on five open AGP slot pins (R152–R156)
 
 **Agreed, not drawn yet**
 
-- Automatic external/internal line-in selection in place of jumpers J39/J40 (see below)
 - More 5 V trace improvements beyond the 1 oz copper (widen the In2 trunk where there is room)
 - BIOS: one file for Rev F and Rev G, with board revision detection (see below)
 
-**Notes on the two new items**
+**Notes on line-in and the BIOS**
 
-- **Line-in by jack sense:** J14's line-in switch (pads 11/12) is a single isolated contact that closes when a plug goes in (from the datasheet schema, not measured). It can't carry the audio itself; using it that way is what caused the mono bug. Use it only as a control signal, with a pull-up, driving a two-channel analog switch chip between the jack and `/INT_MIDI_L`/`/INT_MIDI_R`. The switch chip must suit signals that swing below ground, or sit on the biased side of the coupling capacitors. Side effect: a cable left plugged in mutes the internal Pi or wavetable input.
+- **Line-in by jack sense (dropped 2027-01-01):** jumpers J39/J40 stay, because some builds wire them to switches on the case. Kept for reference: J14's line-in switch (pads 11/12) is a single isolated contact that closes when a plug goes in (from the datasheet schema, not measured). It can't carry the audio itself; using it that way is what caused the mono bug. Use it only as a control signal, with a pull-up, driving a two-channel analog switch chip between the jack and `/INT_MIDI_L`/`/INT_MIDI_R`. The switch chip must suit signals that swing below ground, or sit on the biased side of the coupling capacitors. Side effect: a cable left plugged in mutes the internal Pi or wavetable input.
 - **One BIOS for both boards (goal, 2026-12-31):** Rev F and Rev G should share a single BIOS file. Two separate checks:
   - **OPL3 module detection stays.** The BIOS already tests whether a module is fitted. With optical dropped, the module connects the same way on both boards and SPS stays off, so the same code works for both.
   - **Board revision detection (new):** only sets the defaults. Rev G: joystick B on, optical off. Rev F: optical still available. A resistor to ground on one unused SOM GPIO would identify Rev G; Rev F has nothing on that pin, so the BIOS must turn on a pull-up before reading it. Choose the pin with the BIOS maintainer before layout.
   - **Fallback:** without revision detection, one BIOS still works using the existing joystick menu option, set by hand.
   - **Windows 98 driver:** the INF turns digital output on for every board (`EnableDSPSerialPort` = 4), which would undo the BIOS setting on Rev G. Set it to 0 in the shared driver; Rev F users who want optical can turn it back on in the registry.
+
+### Open after the 2027-01-01 layout update
+
+- [ ] **Measure a real PI7C9X113SL's ground pad.** The datasheet doesn't give the pad size; ours is 5.2 × 5.2 mm.
+- [ ] **Second sources** for J14 (audio jack) and J17 (USB/Ethernet jack). LCSC stock is low or none, and no second source has been found.
+- [ ] **J41 pin size check** against the real OPL3 module header.
+- [ ] **Wavetable −12 V fuse (F16):** check a real card on the prototype. F16 holds 0.2 A.
+- **Pi power:** the Pi header suits Pi Zero-class boards. It is marginal for a Pi 4 and not enough for a Pi 5.
+- **Pi sound lines:** they have no series resistors. Don't power the Pi from its own USB while the PC is off.
 
 ### Required before ordering Rev G
 
@@ -469,9 +484,9 @@ All other part numbers that were blank in KiCad were copied from the Rev F order
   - **Gain:** 2x (+6 dB), up to about 2 V RMS into a line input or powered speakers. Set by R141/R139 and R142/R140. The chip is rated 40 mW into 32 Ω; the 15 Ω output resistors (R143, R144) take part of that. It is for headphones and powered speakers, not passive speakers.
   - **Supply:** its own 3.3 V regulator, U21 (MIC5219-3.3YM5, already used elsewhere on the board), fed from `/+5V_AUDIO`.
   - **Pops:** held muted for about 1–2 s at power-on (R147, C210) and muted when 5 V falls below about 3.9 V (R145, R146).
-  - **Layout:** everything sits over the analog ground. C33 and C34 are now the amp's input capacitors. C35 and C36 moved close to U3's outputs, as its datasheet asks.
-  - **Labels:** 15 of the small parts have no room for a printed label. Use the fabrication layer or a parts map when repairing.
-  - **To test on the prototype:** noise floor with and without the Pi and AGP card, level and bass into 32 Ω headphones, no loud pop at power on and off, channels not swapped, and no damage from a plug pulled out while playing.
+  - **Layout (moved 2027-01-01):** U20 and its small parts sit just below jumpers J39/J40, about 17 mm from the mounting hole ring. The first spot, between the audio jack and the hole, left only 0.8 mm. Everything still sits over the analog ground. The input, feedback and charge-pump tracks are short and on the top side only. U3's line-out tracks to the amp are also top side only. The outputs run about 50 mm to the jack, with C208 and C209 next to it. The 5 V, +12 V and -12 V tracks on the back pass under or near the amp, with both inner ground layers in between. The CD audio and internal MIDI tracks were re-routed around it. C33 and C34 are now the amp's input capacitors. C35 and C36 moved close to U3's outputs, as its datasheet asks.
+  - **Labels:** R148 is the only amp part without a printed label. Use the fabrication layer or a parts map to find it.
+  - **To test on the prototype:** noise floor with and without the Pi and AGP card, and during disk activity, level and bass into 32 Ω headphones, no loud pop at power on and off, channels not swapped, and no damage from a plug pulled out while playing.
 - [x] **Game port spacing (drawn 2026-12-31, not built):** J22 moved 4 mm toward the audio jack. The gap to the serial port (J8) is now about 4.2 mm (was 0.2 mm), measured between the connector outlines on the board. J8 stays. **Rev F rear I/O plates no longer fit the game port.** Check the gap with real plugs in both connectors on the prototype.
 - [ ] **PCIe impedance and length re-route:** target 100 Ω differential and match each pair within about 0.13 mm. Optionally fix the REFCLK polarity at the same time. This is the biggest job; it improves margin rather than fixing a fault.
 - [x] **Strengthen the 5 V distribution:** 1 oz inner copper chosen for Rev G (§1 change 10). Widening the In2 trunk is optional extra margin. Check the trunk temperature on the Rev G prototype under heavy load. See §2 "Power rail capacity".
@@ -540,4 +555,4 @@ Compared by netlist, board copper and KiCad DRC against Rev E, Rev F and our Rev
 
 **Clashes with our Rev G:** C191–C193 are used by both for different parts. The game port is on our shelved list but is in that branch.
 
-**Other branch:** `claude/clever-curie-z7q0kt` (2026-09-18) wires JBCX to U3 pin 67 by disconnecting optical out. Schematic only, not merged into `batch3/rev.g`.
+**Another upstream branch** (2026-09-18) wires JBCX to U3 pin 67 by disconnecting optical out. Schematic only, not merged into `batch3/rev.g`.

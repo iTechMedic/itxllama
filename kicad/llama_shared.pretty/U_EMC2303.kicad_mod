@@ -318,7 +318,7 @@
 		(uuid "b21ebf97-429c-4a42-82d1-74e0774e5ea6")
 	)
 	(embedded_fonts no)
-	(model ":KICAD8_3DMODEL_DIR:Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step"
+	(model "${KICAD8_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

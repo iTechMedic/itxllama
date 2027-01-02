@@ -475,12 +475,12 @@
   (pad "A62" smd rect (at 2.05 18.415) (size 2.6 0.63) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 58421b67-c71f-4563-8122-0ad87a021452))
   (pad "A63" smd rect (at -2.05 19.685) (size 2.6 0.63) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 119e9148-fa21-44c1-ac64-2c1d2265e881))
   (pad "A64" smd rect (at 2.05 19.685) (size 2.6 0.63) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 75ab7d4b-0141-4d78-8baf-d9f80c22b782))
-  (model ":KICAD7_3DMODEL_DIR:Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x32_P1.27mm_Vertical_SMD.step"
+  (model "${KICAD8_3DMODEL_DIR}/Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x32_P1.27mm_Vertical_SMD.step"
     (offset (xyz 21.9964 -19.7104 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
   )
-  (model ":KICAD7_3DMODEL_DIR:Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x32_P1.27mm_Vertical_SMD.step"
+  (model "${KICAD8_3DMODEL_DIR}/Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x32_P1.27mm_Vertical_SMD.step"
     (offset (xyz 0 -19.7104 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

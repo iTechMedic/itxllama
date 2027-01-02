@@ -4,6 +4,82 @@ Newest first. All changes are relative to Rev F.
 
 **Status:** checked in KiCad (ERC, DRC and schematic/board parity). Not built or tested as a board yet. The files in `fabrication/` are still Rev F.
 
+## 2027-01-01 — Layout, power protection and test points
+
+Adds 53 parts to Rev G (469 to 522, counting 13 test points) and removes none. Checked in KiCad only: nothing here has been built or bench tested.
+
+**More room around the sound section**
+
+- **Changed (layout):** the Crystal chip U3 moved 10 mm down, with its small parts and the game port, MIDI and sound tracks around it. This opens up the crowded area by the headphone amp.
+- **Changed (layout):** the headphone amp U20 moved another 8 mm down and was turned around. Its 3.3 V regulator U21, the crystal X1, the op-amp U5 and the serial port driver U4 moved to suit. 97 existing parts moved in total. No existing part changed value.
+- **Changed (layout):** vias near U3's pins were moved away again to keep hand soldering easy.
+
+**Power and protection**
+
+- **Added:** surge diodes at the ATX input: D6 on +5 V (SMBJ5.0A) and D7 on +12 V (SMBJ13A), each with 8 ground vias close by.
+- **Added:** resettable fuses on the 5 V and 12 V pins that had none:
+
+  | Fuse | Protects | Rating |
+  |---|---|---|
+  | F8 | External synth header J41, 5 V | 2 A |
+  | F9 | I2C/OLED header J43, 5 V | 1 A |
+  | F10 | Wavetable header J23, 5 V | 2 A |
+  | F11 | Wavetable header J23, +12 V | 1 A |
+  | F12 | Raspberry Pi header J24, 5 V | 3 A |
+  | F13–F15 | Fans 1–3 | 1 A each |
+  | F16 | Wavetable header J23, −12 V | 0.2 A |
+
+  F16 is a BSMD1206-020-30V (LCSC C883118: 0.2 A hold, 0.46 A trip, 30 V), in line with F10 and F11. The −12 V capacitors C192 and C193 are now on the header side of it, and a short piece of the reset track to J23 was moved to make room.
+
+- **Added:** reverse-current blocking for the Pi header (U22 LM74700, Q12 AO4406A, C211–C213), so a Pi powered from its own USB can't feed 5 V back into the board. Sized for Pi Zero-class boards: marginal for a Pi 4, not enough for a Pi 5.
+- **Added:** static protection on the USB ports (U23–U26), PS/2 (U27, U28), serial port (D11–D14), and the mic, line out and line in jacks (D15, D16, D17).
+- **3D view:** fixed the broken 3D model links on 17 models, including the game port, fan headers, SOM sockets, J41, J3, speakers and a few chips, and turned on the hidden one for J43. The fan header and L1–L4 models are close stand-ins. Display only: no copper or parts changed.
+- **Kept as is:** the Pi power rating. Rev F couldn't run a Pi 5 either.
+- **Not added:** static protection on the game port.
+
+**Testing aids**
+
+- **Added:** three power LEDs near the ATX connector: D8 (+12 V), D9 (+5 V) and D10 (+3.3 V), with R149–R151.
+- **Added:** 13 test points: TP1 +12V, TP2 +5V, TP3 +3.3V, TP4 −12V, TP5 +5VSB, TP6 PWR_OK, TP9 +5VA, TP10 +3.3V_HP, TP11 +1.15V, TP12 +1.8V, and TP7, TP8 and TP13 for ground.
+
+**AGP slot**
+
+- **Added:** five 5.1k pull-ups to 3.3 V on slot pins that were left open on Rev F: ST0 (R152), ST2 (R153), ST1 (R154), PERR# (R155) and SERR# (R156). About 7 mm of the 3.3 V strip on the back was removed to make room. The front and inner 3.3 V strips are unchanged.
+
+**Noise and layout cleanup**
+
+- **Changed:** the sound section's 5 V track was re-routed away from the middle of the crystal and further from the OPL3 sound lines.
+- **Fixed:** tight gaps caused by the moves were opened up again:
+
+  | Spot | Before this update | Now |
+  |---|---|---|
+  | CD left to the amp's switching parts | 0.94 mm | 0.82 mm |
+  | CD right to the amp's switching parts | 1.49 mm | 1.21 mm |
+  | Crystal track to FB2's 5 V pad | 0.50 mm | 0.66 mm |
+  | Line in left to line out right | 0.19 mm | 0.71 mm |
+  | Line in left to line out left | 0.15 mm | 0.25 mm |
+
+- **Changed:** ground vias added under U20, crooked tracks straightened, and small parts lined up (C208/C209, FB2, D7, D17, F14/F15, test points). Q12 moved away from the Pi header.
+
+**Manufacturing and labels**
+
+- **Fixed:** copper around the signal holes of the front LED D1 (drill now 0.8 mm, was 0.9 mm) and SATA connector J10 is now 0.155 mm, above JLCPCB's 0.15 mm minimum but below the 0.20 mm they recommend.
+- **Changed:** 106 small board labels enlarged to 0.76 mm. Some labels are still 0.61–0.70 mm where there was no room.
+- **Changed:** crowded labels separated: F12/Q12, C129/C130/C61/C131/C162, U22/C33/C207, and SDA/SCL/C212.
+- **Changed (schematic):** new parts grouped under headings, overlapping labels separated, title block date updated.
+- **Added (parts data):** LCSC C27438 for the WiFi sockets (J35), and a parts list with LCSC stock on 2027-01-01 and second sources ([ITX-Llama-v1revG-BOM.xlsx](ITX-Llama-v1revG-BOM.xlsx)).
+
+**Docs**
+
+- **Removed:** the picture of the 5 V path (`notes-images/`). The path is described in the notes.
+
+**Checks:** DRC 0 errors, nothing unconnected, board matches the schematic, 18 known harmless warnings. ERC: 1 known harmless warning (U4's VSS pin is meant to sit on −12 V).
+
+## 2027-01-01 — Amplifier moved
+
+- **Changed (main board):** headphone amplifier U20 and 15 of its small parts moved from beside the mounting hole to just below jumpers J39/J40. The chip is now about 17 mm from the hole's ring (was 0.8 mm). The CD audio and internal MIDI tracks were re-routed around it. No part, value or connection changes. Not built or tested.
+- **Changed (printing):** most of the amp's small parts now have printed labels. The J39 and J40 names moved to the right of the jumpers.
+
 ## 2026-12-31 — Move to GitHub
 
 - **Status:** the game port and MIDI layout is approved for prototyping. Physical validation is still outstanding.
@@ -54,7 +130,7 @@ Newest first. All changes are relative to Rev F.
 ## 2026-12-17 — Mono audio fix
 
 - **Fixed (main board):** J14 plug-detect pins 3/4, 7/8 and 11/12 disconnected in the schematic and on the board. RMIC, ROUT and RIN re-routed from pads 5, 9 and 13.
-- **Added (docs):** map of the main 5 V path ([notes-images/5v-trunk.png](notes-images/5v-trunk.png)).
+- **Added (docs):** map of the main 5 V path (removed again on 2027-01-01).
 
 ## 2026-12-16 — Research only
 

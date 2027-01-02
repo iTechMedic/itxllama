@@ -69,7 +69,7 @@
   (pad "46" smd oval (at -1.75 -4.2) (size 0.3 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp f7094cc5-e92c-42d9-b3b0-137c7500e878))
   (pad "47" smd oval (at -2.25 -4.2) (size 0.3 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp f7094cc5-e92c-42d9-b3b0-137c7500e878))
   (pad "48" smd oval (at -2.75 -4.2) (size 0.3 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp f7094cc5-e92c-42d9-b3b0-137c7500e878))
-  (model ":KICAD7_3DMODEL_DIR:Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.step"
+  (model "${KICAD8_3DMODEL_DIR}/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

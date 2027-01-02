@@ -22,7 +22,7 @@
   (pad "2" thru_hole circle (at -1.27 -1.27) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (tstamp 8032b698-7214-4672-97c9-839113cafb0a))
   (pad "3" thru_hole circle (at 1.27 1.27) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (tstamp b3b4cdf2-328a-4e78-b629-d904e579e430))
   (pad "4" thru_hole circle (at 1.27 -1.27) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (tstamp ce1f920c-0e42-458d-bdba-af3f7d7d6433))
-  (model ":KICAD7_3DMODEL_DIR:Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x02_P2.54mm_Vertical.step"
+  (model "${KICAD8_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x02_P2.54mm_Vertical.step"
     (offset (xyz 1.27 1.27 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

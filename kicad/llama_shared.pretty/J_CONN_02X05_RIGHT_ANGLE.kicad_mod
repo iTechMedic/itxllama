@@ -64,7 +64,7 @@
   (pad "8" thru_hole circle (at -2.54 1.27 180) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (tstamp 76f78a77-db8d-41c5-bf13-a573c1c9e3bf))
   (pad "9" thru_hole circle (at -5.08 -1.27 180) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (tstamp 5612ea13-2439-453f-8543-e11746c9c17a))
   (pad "10" thru_hole circle (at -5.08 1.27 180) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (tstamp d584a1cb-fed6-40b6-8733-7bcae81fe0d4))
-  (model ":KICAD7_3DMODEL_DIR:Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x05_P2.54mm_Horizontal.step"
+  (model "${KICAD8_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x05_P2.54mm_Horizontal.step"
     (offset (xyz 5.08 1.27 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 90))

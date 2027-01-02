@@ -19,7 +19,7 @@
     (stroke (width 0.254) (type solid)) (fill none) (layer "F.SilkS") (tstamp 7cddc40b-682a-4aa0-a1b0-5e753bb687df))
   (pad "1" thru_hole circle (at -3.2512 0) (size 1.397 1.397) (drill 0.8128) (layers "*.Cu" "*.Mask") (tstamp 392ced61-9d5b-40f2-9018-df1d11612394))
   (pad "2" thru_hole circle (at 3.2512 0) (size 1.397 1.397) (drill 0.8128) (layers "*.Cu" "*.Mask") (tstamp 5e1cff15-1ac4-4901-8bb9-e8a575821ff9))
-  (model ":KICAD7_3DMODEL_DIR:Buzzer_Beeper.3dshapes/MagneticBuzzer_ProSignal_ABT-410-RC.step"
+  (model "${KICAD8_3DMODEL_DIR}/Buzzer_Beeper.3dshapes/MagneticBuzzer_ProSignal_ABT-410-RC.step"
     (offset (xyz -3.25 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

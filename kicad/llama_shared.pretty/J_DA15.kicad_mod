@@ -50,7 +50,7 @@
   (pad "15" thru_hole circle (at -18.005 2.84) (size 1.6 1.6) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 308b3f22-9527-42ce-8688-d9744b72dc00))
   (pad "S" thru_hole circle (at -26.345 1.42) (size 4 4) (drill 3.2) (layers "*.Cu" "*.Mask") (tstamp e04f745d-35bc-487e-8f0c-3a3739c6084e))
   (pad "S" thru_hole circle (at 6.955 1.42) (size 4 4) (drill 3.2) (layers "*.Cu" "*.Mask") (tstamp 2b71f60f-131a-4f2d-ac63-193479ed1b76))
-  (model "${KICAD6_3DMODEL_DIR}/Connector_Dsub.3dshapes/DSUB-15_Female_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm.step"
+  (model "${KICAD6_3DMODEL_DIR}/Connector_Dsub.3dshapes/DSUB-15_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
